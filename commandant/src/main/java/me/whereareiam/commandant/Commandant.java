@@ -2,6 +2,7 @@ package me.whereareiam.commandant;
 
 import me.whereareiam.commandant.adapter.DefinitionAdapter;
 import me.whereareiam.commandant.common.parsing.DefinitionParser;
+import me.whereareiam.commandant.key.CommandantKeys;
 import me.whereareiam.commandant.message.CommandantMessages;
 import me.whereareiam.commandant.message.GeneratedCommandantMessages;
 import org.incendo.cloud.Command;

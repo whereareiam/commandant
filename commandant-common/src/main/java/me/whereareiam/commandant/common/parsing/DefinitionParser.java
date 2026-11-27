@@ -1,7 +1,7 @@
 package me.whereareiam.commandant.common.parsing;
 
 import io.leangen.geantyref.TypeToken;
-import me.whereareiam.commandant.CommandantKeys;
+import me.whereareiam.commandant.key.CommandantKeys;
 import me.whereareiam.commandant.adapter.DefinitionAdapter;
 import org.incendo.cloud.Command;
 import org.incendo.cloud.CommandManager;

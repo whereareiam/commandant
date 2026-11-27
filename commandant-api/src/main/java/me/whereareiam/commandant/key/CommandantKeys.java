@@ -1,4 +1,4 @@
-package me.whereareiam.commandant;
+package me.whereareiam.commandant.key;
 
 import org.incendo.cloud.key.CloudKey;
 

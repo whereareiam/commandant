@@ -1,6 +1,7 @@
 package me.whereareiam.commandant;
 
 import me.whereareiam.commandant.adapter.DefinitionAdapter;
+import me.whereareiam.commandant.key.CommandantKeys;
 import org.incendo.cloud.Command;
 import org.incendo.cloud.CommandManager;
 import org.incendo.cloud.execution.ExecutionCoordinator;

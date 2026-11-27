@@ -1,6 +1,6 @@
 package me.whereareiam.commandant.common;
 
-import me.whereareiam.commandant.CommandantKeys;
+import me.whereareiam.commandant.key.CommandantKeys;
 import me.whereareiam.commandant.builder.HelpBuilder;
 import me.whereareiam.commandant.builder.PaginationBuilder;
 import me.whereareiam.commandant.message.HelpMessages;

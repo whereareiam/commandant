@@ -3,6 +3,7 @@ package me.whereareiam.commandant;
 import me.whereareiam.commandant.builder.HelpBuilder;
 import me.whereareiam.commandant.builder.PaginationBuilder;
 import me.whereareiam.commandant.common.DefaultHelpBuilder;
+import me.whereareiam.commandant.key.CommandantKeys;
 import me.whereareiam.commandant.message.CommandantMessages;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;

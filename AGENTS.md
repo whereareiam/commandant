@@ -9,7 +9,7 @@ language.
 ## Modules
 
 - `commandant-api`: what plugins use. The `@Definition` annotation, the `DefinitionAdapter` contract, the
-  help and pagination builders, `TranslatableDescription`, exception formatting, and Commandant's own texts:
+  help and pagination builders, `TranslatableDescription`, the command metadata keys (`key/CommandantKeys`), exception formatting, and Commandant's own texts:
   the Semantica `@Messages` interface `message/CommandantMessages` with its groups `ExceptionMessages`,
   `HelpMessages` and `PaginationMessages`. The `semantica-processor` writes `GeneratedCommandantMessages` and
   the English defaults (`META-INF/semantica/en/commandant.json`) when it compiles; Semantica's Gradle plugin
@@ -19,9 +19,14 @@ language.
 - `commandant-common`: definition parsing and the default help and pagination builders.
 - `commandant`: the entry point plugins depend on (`Commandant`, `AnnotatedCommands`, `Help`, `Pagination`), the exception
   handlers (`ExceptionHandlerRegistrar`), the cooldowns (`CommandCooldowns`) and the built-in permission
-  formatters.
+  formatters (`exception/CloudPermissionFormatters`).
 - `build-logic`: the `commandant.java-common` convention every module applies (Java 21, the shared
-  `compileOnly` dependencies, a module name per jar, publishing, the version from `VERSION`).
+  `compileOnly` dependencies, a module name per jar, publishing, the version from `VERSION`), and
+  `commandant.package-ownership`, which the root project applies.
+
+Every jar loads as a Java module of its own (NeoForge loads each library as one), so no package is shipped by
+two modules: a module's classes live in packages only it owns. `check` runs `checkPackageOwnership`, which
+fails when two jars ship the same package.
 
 `AnnotatedCommands` exists because Cloud's `AnnotationParser` registers what it parses, while a command must be
 registered only after its definition is applied. A plugin writes its commands with Cloud's annotations
