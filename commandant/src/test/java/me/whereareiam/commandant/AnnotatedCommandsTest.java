@@ -2,6 +2,7 @@ package me.whereareiam.commandant;
 
 import me.whereareiam.commandant.annotation.Definition;
 import me.whereareiam.commandant.fixture.TestSender;
+import me.whereareiam.commandant.key.CommandantKeys;
 import org.incendo.cloud.Command;
 import org.incendo.cloud.CommandManager;
 import org.incendo.cloud.annotations.Argument;

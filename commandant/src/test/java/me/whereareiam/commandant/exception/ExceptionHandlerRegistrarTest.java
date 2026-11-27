@@ -1,6 +1,6 @@
 package me.whereareiam.commandant.exception;
 
-import me.whereareiam.commandant.exception.format.CloudPermissionFormatters;
+import me.whereareiam.commandant.exception.CloudPermissionFormatters;
 import me.whereareiam.commandant.exception.format.ExceptionFormatting;
 import me.whereareiam.commandant.fixture.TestMessenger;
 import me.whereareiam.commandant.fixture.TestSender;

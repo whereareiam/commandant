@@ -24,3 +24,4 @@ Commandant 2.0.0 is built on Keystone 2: the help, its page line, the reasons a 
 * Commandant now brings `cloud-core` and `cloud-annotations` along as dependencies. A plugin that shades Commandant excludes them where its platform provides Cloud; a plugin's own parser over a copy of Cloud's annotations is replaced by `AnnotatedCommands`.
 * A definition with a cooldown needs `org.incendo:cloud-processors-cooldown` at runtime.
 * Java 21 is required.
+* `CommandantKeys` moved to `me.whereareiam.commandant.key` and `CloudPermissionFormatters` to `me.whereareiam.commandant.exception`, so that each of Commandant's jars ships packages of its own and loads as a Java module of its own, as NeoForge needs; update their imports.

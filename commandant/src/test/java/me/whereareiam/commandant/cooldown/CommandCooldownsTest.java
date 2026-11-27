@@ -1,7 +1,7 @@
 package me.whereareiam.commandant.cooldown;
 
 import me.whereareiam.commandant.Commandant;
-import me.whereareiam.commandant.CommandantKeys;
+import me.whereareiam.commandant.key.CommandantKeys;
 import me.whereareiam.commandant.adapter.DefinitionAdapter;
 import me.whereareiam.commandant.fixture.TestMessenger;
 import me.whereareiam.commandant.fixture.TestSender;

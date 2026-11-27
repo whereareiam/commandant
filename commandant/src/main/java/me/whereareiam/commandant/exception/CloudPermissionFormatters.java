@@ -1,5 +1,6 @@
-package me.whereareiam.commandant.exception.format;
+package me.whereareiam.commandant.exception;
 
+import me.whereareiam.commandant.exception.format.ExceptionFormatter;
 import org.incendo.cloud.permission.AndPermission;
 import org.incendo.cloud.permission.OrPermission;
 import org.incendo.cloud.permission.Permission;

@@ -1,4 +1,4 @@
-package me.whereareiam.commandant.exception.format;
+package me.whereareiam.commandant.exception;
 
 import org.incendo.cloud.permission.Permission;
 import org.junit.jupiter.api.Test;
