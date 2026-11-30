@@ -5,6 +5,8 @@ import me.whereareiam.commandant.fixture.TestSender;
 import org.incendo.cloud.Command;
 import org.incendo.cloud.CommandManager;
 import org.incendo.cloud.annotations.Argument;
+import org.incendo.cloud.annotations.parser.Parser;
+import org.incendo.cloud.context.CommandInput;
 import org.incendo.cloud.execution.ExecutionCoordinator;
 import org.incendo.cloud.internal.CommandRegistrationHandler;
 import org.jetbrains.annotations.NotNull;
@@ -14,6 +16,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -64,6 +67,17 @@ class AnnotatedCommandsTest {
 		assertEquals(2, commandManager.commands().size());
 	}
 
+	@Test
+	void givesTheParsersOfAContainerToTheManagerItsCommandsAreRegisteredWith() {
+		Parsers parsers = new Parsers();
+		AnnotatedCommands.of(commandManager, TestSender.class).parse(parsers)
+				.forEach(command -> Commandant.process(command, commandManager).withoutDefinition());
+
+		commandManager.commandExecutor().executeCommand(TestSender.player("Ann"), "plugin shout quiet").join();
+
+		assertEquals("QUIET", parsers.heard.get());
+	}
+
 	private Map<String, Optional<String>> definitions(Object container) {
 		return AnnotatedCommands.of(commandManager, TestSender.class).parse(container).stream().collect(Collectors.toMap(
 				command -> command.rootComponent().name() + " " + command.components().get(1).name(),
@@ -91,6 +105,21 @@ class AnnotatedCommandsTest {
 		@Definition("close")
 		@org.incendo.cloud.annotations.Command("plugin close")
 		public void close(TestSender sender) {
+		}
+	}
+
+	static final class Parsers {
+		private final AtomicReference<String> heard = new AtomicReference<>();
+
+		@Parser(name = "upper")
+		public String upper(CommandInput input) {
+			return input.readString().toUpperCase();
+		}
+
+		@Definition("shout")
+		@org.incendo.cloud.annotations.Command("plugin shout <word>")
+		public void shout(TestSender sender, @Argument(value = "word", parserName = "upper") String word) {
+			heard.set(word);
 		}
 	}
 }

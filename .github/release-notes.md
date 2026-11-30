@@ -11,6 +11,7 @@ Commandant 2.0.0 is built on Keystone 2: the help, its page line, the reasons a 
 * `CommandantMessages` declares every text of Commandant (`commandant.exception.*`, `commandant.help.*`, `commandant.pagination.*`) with its English default; a plugin adds them as Semantica's lowest layer with `ClasspathSource.of(CommandantMessages.class, configura)` and overrides any of them in any language.
 * `ExceptionHandlerRegistrar.register(manager, messenger)` tells a missing permission, a wrong syntax, an argument that cannot be read, the wrong sender and a failing handler through the plugin's messenger, on Cloud's own exception controller.
 * `HelpBuilder.build` returns the page's lines as messages: the heading, a line per command with each argument its own text, a translated description for a `TranslatableDescription`, and a page line whose arrows run the page command when clicked.
+* `AnnotatedCommands.of(manager, senderType).parse(containers)` reads commands written with Cloud's annotations and Commandant's `@Definition` without registering them, so each is registered by `Commandant.process(...)` once its definition is applied; a container's `@Parser` methods reach the plugin's manager.
 * `DefinitionAdapter.Cooldown` gives a definition's command a cooldown in seconds; definitions naming the same group share one, and a blank group gives a definition a cooldown of its own. `CommandCooldowns.register(manager, messenger)` enforces them per sender; the console and senders without an id never wait.
 
 ## Upgrading
@@ -20,5 +21,6 @@ Commandant 2.0.0 is built on Keystone 2: the help, its page line, the reasons a 
 * Build help with `Help.<S>builder().host(name).pageCommand(page -> "/<command> help " + page).build()` and send each line: `help.build(commands, page).forEach(line -> messenger.send(sender, line))`. `Pagination.builder()` takes no prefix; its texts are `commandant.pagination.*`.
 * `TranslatableDescription.of(message)` takes a declared Semantica message instead of a key.
 * `CommandantSyntaxFormatter` is removed: the syntax in `commandant.exception.invalid-syntax` is Cloud's own, as text.
+* Commandant now brings `cloud-core` and `cloud-annotations` along as dependencies. A plugin that shades Commandant excludes them where its platform provides Cloud; a plugin's own parser over a copy of Cloud's annotations is replaced by `AnnotatedCommands`.
 * A definition with a cooldown needs `org.incendo:cloud-processors-cooldown` at runtime.
 * Java 21 is required.

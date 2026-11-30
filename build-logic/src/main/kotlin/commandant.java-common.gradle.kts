@@ -30,7 +30,6 @@ dependencies {
     add("annotationProcessor", libs.findLibrary("lombok").get())
 
     add("compileOnly", libs.findLibrary("jetbrains-annotations").get())
-    add("compileOnly", libs.findLibrary("cloud-core").get())
 }
 
 // A Java module name of its own, such as me.whereareiam.commandant.api, so that a NeoForge mod can nest the jar.

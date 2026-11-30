@@ -24,10 +24,14 @@ language.
   `compileOnly` dependencies, a module name per jar, publishing, the version from `VERSION`).
 
 `AnnotatedCommands` exists because Cloud's `AnnotationParser` registers what it parses, while a command must be
-registered only after its definition is applied.
+registered only after its definition is applied. A plugin writes its commands with Cloud's annotations
+(`@Command`, `@Argument`, `@Default`, `@Permission`, `@CommandDescription`, `@Parser`, `@Suggestions`, Cloud's
+`@Range`) and Commandant's `@Definition`; Commandant declares no annotations of its own beside `@Definition`.
 
-Cloud and Lombok stay `compileOnly`; the plugin that uses Commandant provides Cloud. Commandant brings
-Keystone's API (and Semantica's through it); the plugin builds its own messenger and Semantica, and adds
+Commandant brings Cloud along: `cloud-core` (through `commandant-api`) and `cloud-annotations` (through
+`commandant`) are `api` dependencies, so a plugin that uses Commandant writes commands without declaring Cloud
+itself. A platform's Cloud (`cloud-velocity`, `cloud-neoforge`, ...), `cloud-processors-cooldown` and Lombok stay the
+plugin's. Commandant also brings Keystone's API (and Semantica's through it); the plugin builds its own messenger and Semantica, and adds
 Commandant's defaults as a layer: `Layer.of(ClasspathSource.of(CommandantMessages.class, configura), Layer.DEFAULTS)`.
 Texts are never key strings in code: a text of Commandant's is a method of `CommandantMessages`.
 
