@@ -6,6 +6,7 @@ plugins {
 }
 
 dependencies {
+    api(libs.cloud.core)
     api(libs.keystone.api)
 
     // Commandant's own texts, declared in CommandantMessages: their implementation and their English defaults
@@ -31,7 +32,6 @@ dependencies {
 
     testImplementation(testFixtures(project(":commandant-api")))
     testImplementation(libs.junit.jupiter)
-    testImplementation(libs.cloud.core)
     testRuntimeOnly(libs.junit.platform)
 }
 

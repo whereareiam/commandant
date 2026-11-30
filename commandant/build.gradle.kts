@@ -6,7 +6,7 @@ dependencies {
     api(project(":commandant-api"))
     implementation(project(":commandant-common"))
 
-    compileOnly(libs.cloud.annotations)
+    api(libs.cloud.annotations)
     compileOnly(libs.cloud.cooldowns)
 
     // Testing
@@ -15,9 +15,7 @@ dependencies {
     testImplementation(libs.junit.jupiter)
     testImplementation(libs.mockito.core)
     testImplementation(libs.mockito.junit)
-    testImplementation(libs.cloud.core)
     testImplementation(libs.cloud.cooldowns)
-    testImplementation(libs.cloud.annotations)
     testImplementation(libs.jetbrains.annotations)
 }
 

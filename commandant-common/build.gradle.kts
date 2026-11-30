@@ -6,11 +6,9 @@ dependencies {
     api(project(":commandant-api"))
 
     compileOnly(libs.cloud.cooldowns)
-    compileOnly(libs.cloud.annotations)
 
     testImplementation(testFixtures(project(":commandant-api")))
     testImplementation(libs.junit.jupiter)
-    testImplementation(libs.cloud.core)
     testRuntimeOnly(libs.junit.platform)
 }
 
