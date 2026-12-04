@@ -54,7 +54,7 @@ Build each change in its own `feature/...` branch and merge it into `dev` throug
 Every pull request is checked for its title and label and runs the tests. Publishing a release draft
 tags `dev` (tags carry no `v` prefix, for example `0.0.2`), publishes the Maven artifacts and attaches
 the jars. A manual run of `Development build` publishes the selected branch as the next
-release with its commit (`3.0.0-dev.a92e014`, devops' `release/version/resolve`): to Maven, and as a GitHub pre-release of that name with the jars and the
+release with the commits since the last one and its commit (`3.0.0-dev.17+a92e014`, devops' `release/version/resolve`): to Maven, and as a GitHub pre-release of that name with the jars and the
 changes since the previous pre-release (the release categories of `.github/release-drafter.yml` under
 a development heading; the steps are devops' `release/notes/compose`, `release/prerelease/create` and
 `release/files/attach`, the last one shared with the release). The workflow token makes it, so it
