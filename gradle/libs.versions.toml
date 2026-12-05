@@ -10,7 +10,7 @@ semantica = "dev-acdb74d"
 configura = "2.1.0"
 
 # cloud
-cloud = "2.0.0"
+cloud = "2.1.0"
 cloud-cooldown = "1.0.0-rc.1"
 
 # the Adventure Commandant's tests render Keystone's texts with
