@@ -43,7 +43,7 @@ public final class ExceptionHandlerRegistrar {
 	 * @param messenger      the plugin's messenger over the same senders
 	 * @param <S>            the sender type
 	 */
-	public static <S> void register(@NotNull CommandManager<S> commandManager, @NotNull Messenger<S> messenger) {
+	public static <S> void register(@NotNull CommandManager<S> commandManager, @NotNull Messenger<S, ?> messenger) {
 		register(commandManager, messenger, ExceptionFormatting.defaults());
 	}
 
@@ -57,7 +57,7 @@ public final class ExceptionHandlerRegistrar {
 	 */
 	public static <S> void register(
 			@NotNull CommandManager<S> commandManager,
-			@NotNull Messenger<S> messenger,
+			@NotNull Messenger<S, ?> messenger,
 			@NotNull ExceptionFormatting formatting
 	) {
 		Objects.requireNonNull(messenger, "messenger");
@@ -76,7 +76,7 @@ public final class ExceptionHandlerRegistrar {
 	}
 
 	private static <S, T extends Throwable> ExceptionHandler<S, T> tell(
-			@NotNull Messenger<S> messenger,
+			@NotNull Messenger<S, ?> messenger,
 			@NotNull Function<T, Message> message
 	) {
 		return (ExceptionContext<S, T> context) -> messenger.send(context.context().sender(), message.apply(context.exception()));

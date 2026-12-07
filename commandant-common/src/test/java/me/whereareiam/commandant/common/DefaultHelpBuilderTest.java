@@ -11,6 +11,7 @@ import me.whereareiam.keystone.Messenger;
 import me.whereareiam.semantica.Message;
 import me.whereareiam.semantica.Value;
 import me.whereareiam.semantica.testing.MemorySource;
+import net.kyori.adventure.text.Component;
 import org.incendo.cloud.Command;
 import org.incendo.cloud.CommandManager;
 import org.incendo.cloud.description.CommandDescription;
@@ -62,7 +63,7 @@ class DefaultHelpBuilderTest {
 				.commandDescription(CommandDescription.commandDescription("Shows a module"))
 				.handler(context -> {})
 				.build();
-		Messenger<TestSender> messenger = TestMessenger.create(new MemorySource("arbor")
+		Messenger<TestSender, Component> messenger = TestMessenger.create(new MemorySource("arbor")
 				.put(Locale.ENGLISH, "arbor.status", "Shows the status"));
 
 		show(messenger, help(Map.of("id", "module"), null, 7).build(List.of(status, module), 1));
@@ -80,7 +81,7 @@ class DefaultHelpBuilderTest {
 				.required("name", stringParser())
 				.handler(context -> {})
 				.build();
-		Messenger<TestSender> messenger = TestMessenger.create(new MemorySource("plugin")
+		Messenger<TestSender, Component> messenger = TestMessenger.create(new MemorySource("plugin")
 				.put(Locale.ENGLISH, "commandant.help.argument", "({name})"));
 
 		show(messenger, help(Map.of(), null, 7).build(List.of(warp), 1));
@@ -143,7 +144,7 @@ class DefaultHelpBuilderTest {
 		assertEquals(List.of("/golf - golf"), reader.lines());
 	}
 
-	private void show(Messenger<TestSender> messenger, List<Message> lines) {
+	private void show(Messenger<TestSender, Component> messenger, List<Message> lines) {
 		lines.forEach(line -> messenger.send(reader, line));
 	}
 
