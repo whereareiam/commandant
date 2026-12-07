@@ -54,13 +54,13 @@ public final class CommandCooldowns<S> implements AutoCloseable {
 	 * @param <S>            the sender type
 	 * @return the registration, to be closed when the command manager is no longer used
 	 */
-	public static <S> @NotNull CommandCooldowns<S> register(@NotNull CommandManager<S> commandManager, @NotNull Messenger<S> messenger) {
+	public static <S> @NotNull CommandCooldowns<S> register(@NotNull CommandManager<S> commandManager, @NotNull Messenger<S, ?> messenger) {
 		return register(commandManager, messenger, Clock.systemUTC());
 	}
 
 	static <S> @NotNull CommandCooldowns<S> register(
 			@NotNull CommandManager<S> commandManager,
-			@NotNull Messenger<S> messenger,
+			@NotNull Messenger<S, ?> messenger,
 			@NotNull Clock clock
 	) {
 		ScheduledExecutorService cleanup = Executors.newSingleThreadScheduledExecutor(task -> {

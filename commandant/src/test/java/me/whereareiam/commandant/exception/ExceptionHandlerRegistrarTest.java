@@ -6,6 +6,7 @@ import me.whereareiam.commandant.fixture.TestMessenger;
 import me.whereareiam.commandant.fixture.TestSender;
 import me.whereareiam.keystone.Messenger;
 import me.whereareiam.semantica.testing.MemorySource;
+import net.kyori.adventure.text.Component;
 import org.incendo.cloud.CommandManager;
 import org.incendo.cloud.execution.ExecutionCoordinator;
 import org.incendo.cloud.internal.CommandRegistrationHandler;
@@ -67,7 +68,7 @@ class ExceptionHandlerRegistrarTest {
 
 	@Test
 	void takesThePluginsOwnWording() {
-		Messenger<TestSender> messenger = TestMessenger.create(new MemorySource("plugin")
+		Messenger<TestSender, Component> messenger = TestMessenger.create(new MemorySource("plugin")
 				.put(Locale.ENGLISH, "commandant.exception.no-permission", "Denied {permission}"));
 		ExceptionHandlerRegistrar.register(commandManager, messenger);
 		commandManager.command(commandManager.commandBuilder("admin").permission("identica.admin").handler(context -> {}));
