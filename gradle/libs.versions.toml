@@ -18,7 +18,7 @@ adventure = "5.2.0"
 
 # testing
 junit = "6.0.0"
-mockito = "5.20.0"
+mockito = "5.25.0"
 
 [libraries]
 
