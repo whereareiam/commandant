@@ -1,7 +1,7 @@
 [versions]
 
 # general
-lombok = "1.18.42"
+lombok = "1.18.48"
 jetbrains-annotations = "26.0.2"
 # Keystone 2 with its NeoForge platform: Keystone's development build of dev, until 2.0.0 is released
 keystone = "2.0.0-dev.34+3d1482e"
