@@ -1,4 +1,4 @@
-# commandant-neoforge and its tests, loaded as a mod only while the tests run
+# platform-neoforge (commandant-neoforge) and its tests, loaded as a mod only while the tests run
 modLoader = "javafml"
 loaderVersion = "[4,)"
 license = "All rights reserved"

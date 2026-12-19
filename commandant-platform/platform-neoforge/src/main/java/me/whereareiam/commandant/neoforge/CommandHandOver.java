@@ -25,10 +25,13 @@ import java.util.Objects;
  * sees it: a command that is incomplete ({@code /plugin area}), names an unknown subcommand ({@code /plugin nope}),
  * holds a value Brigadier cannot read, or is refused by a node's requirement, is answered by the game ("Unknown or
  * incomplete command") and never reaches Cloud. This listens to NeoForge's {@link CommandEvent}, which comes before the
- * game reports such a failure: when the game could not read a command whose root is the manager's, it cancels the
- * game's run and gives the whole input to Cloud, which reads it with its own tree and fails as it does where it reads
- * every command itself. A command the game reads in full runs as before, through the game, and Brigadier still
- * completes and highlights commands as the player types.</p>
+ * game reports such a failure: when the game could not read a command whose root is the manager's and which the sender
+ * may see, it cancels the game's run and gives the whole input to Cloud, which reads it with its own tree and fails as
+ * it does where it reads every command itself. A command the game reads in full runs as before, through the game, and
+ * Brigadier still completes and highlights commands as the player types.</p>
+ *
+ * <p>A root the sender may use none of stays hidden, as the game hides it: the game's node for it refuses the sender,
+ * and the game answers as for a command that does not exist, never naming the permissions of the commands below.</p>
  *
  * <pre>{@code
  * NeoForgeServerCommandManager<S> manager = new NeoForgeServerCommandManager<>(coordinator, senders);
@@ -68,7 +71,7 @@ public final class CommandHandOver<C> {
 	void perform(@NotNull CommandEvent event) {
 		ParseResults<CommandSourceStack> parse = event.getParseResults();
 		String input = parse.getReader().getString();
-		if (!owns(input) || runnable(parse, input)) return;
+		if (!owns(input) || !visible(parse, input) || runnable(parse, input)) return;
 
 		event.setCanceled(true);
 		manager.commandExecutor().executeCommand(senders.map(parse.getContext().getSource()), input);
@@ -81,11 +84,16 @@ public final class CommandHandOver<C> {
 				&& ContextChain.tryFlatten(parse.getContext().build(input)).isPresent();
 	}
 
+	// Whether the game shows the input's root to the sender: its node for the root lets the sender use it. Cloud gives
+	// that node the permission of every command below it, so a sender who may use one of them sees the root.
+	private static boolean visible(@NotNull ParseResults<CommandSourceStack> parse, @NotNull String input) {
+		com.mojang.brigadier.tree.CommandNode<CommandSourceStack> root = parse.getContext().getRootNode().getChild(rootWord(input));
+		return root != null && root.canUse(parse.getContext().getSource());
+	}
+
 	// Whether the input's root, its first word, is the name or an alias of one of the manager's root commands.
 	private boolean owns(@NotNull String input) {
-		String trimmed = input.strip();
-		int space = trimmed.indexOf(' ');
-		String root = (space < 0 ? trimmed : trimmed.substring(0, space)).toLowerCase(Locale.ROOT);
+		String root = rootWord(input);
 		if (root.isEmpty()) return false;
 
 		for (CommandNode<C> node : manager.commandTree().rootNodes()) {
@@ -96,5 +104,12 @@ public final class CommandHandOver<C> {
 		}
 
 		return false;
+	}
+
+	// The input's first word, lower-cased as the manager's and the game's roots are.
+	private static @NotNull String rootWord(@NotNull String input) {
+		String trimmed = input.strip();
+		int space = trimmed.indexOf(' ');
+		return (space < 0 ? trimmed : trimmed.substring(0, space)).toLowerCase(Locale.ROOT);
 	}
 }
