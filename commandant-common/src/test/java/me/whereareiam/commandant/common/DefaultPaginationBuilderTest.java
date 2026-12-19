@@ -29,7 +29,7 @@ class DefaultPaginationBuilderTest {
 	void showsArrowsThatRunThePageCommandOfTheirPage() {
 		show(pagination(false, false, false), 20, 2);
 
-		assertEquals(List.of("Page 2 of 3 « Page 1 Page 3 »"), reader.lines());
+		assertEquals(List.of("\n « Pagination [2/3] »\n"), reader.lines());
 		assertEquals(List.of("/arbor help 1", "/arbor help 3"), reader.clickable());
 	}
 
@@ -38,7 +38,7 @@ class DefaultPaginationBuilderTest {
 		show(pagination(false, false, false), 10, 1);
 		show(pagination(false, false, false), 10, 2);
 
-		assertEquals(List.of("Page 1 of 2  Page 2 »", "Page 2 of 2 « Page 1 "), reader.lines());
+		assertEquals(List.of("\n Pagination [1/2] »\n", "\n « Pagination [2/2]\n"), reader.lines());
 		assertEquals(List.of("/arbor help 2", "/arbor help 1"), reader.clickable());
 	}
 
@@ -46,7 +46,7 @@ class DefaultPaginationBuilderTest {
 	void showsWhatItIsToldToOnASinglePage() {
 		show(pagination(true, true, true), 0, 1);
 
-		assertEquals(List.of("Page 1 of 1 « Page 1 Page 1 »"), reader.lines());
+		assertEquals(List.of("\n « Pagination [1/1] »\n"), reader.lines());
 		assertEquals(List.of("/arbor help 1", "/arbor help 1"), reader.clickable());
 	}
 
@@ -54,7 +54,7 @@ class DefaultPaginationBuilderTest {
 	void arrowsRunNothingWithoutAPageCommand() {
 		show(new DefaultPaginationBuilder(MESSAGES, null, false, false, false), 10, 1);
 
-		assertEquals(List.of("Page 1 of 2  Page 2 »"), reader.lines());
+		assertEquals(List.of("\n Pagination [1/2] »\n"), reader.lines());
 		assertEquals(List.of(), reader.clickable());
 	}
 

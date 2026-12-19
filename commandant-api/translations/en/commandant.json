@@ -11,15 +11,15 @@
     "cooldown": "<white>You must wait <gray>{seconds, plural, one {# second} other {# seconds}}</gray> before using this command again."
   },
   "help": {
-    "title": "<gold><bold>{host}</bold> <gray>commands",
-    "command": "<yellow>/{command}<gray>{arguments}</gray> <dark_gray>-</dark_gray> <white>{description}",
-    "argument": "<{name}>",
-    "optional-argument": "[{name}]",
-    "empty": "<gray>There are no commands on this page."
+    "title": "\n <gold><bold>{host}</bold> <white>Command help\n",
+    "command": "  <yellow>/{command}{arguments}</yellow> <dark_gray>- <white>{description}",
+    "argument": "<gray>[{name}]</gray>",
+    "optional-argument": "<gray>({name})</gray>",
+    "empty": "  <red>No commands found"
   },
   "pagination": {
-    "line": "<gray>Page <white>{current}</white> of <white>{max}</white> {previous} {next}",
-    "previous": "<gold>« Page {page}",
-    "next": "<gold>Page {page} »"
+    "line": "\n {previous}<white>Pagination</white> <gray>[{current}/{max}]</gray>{next}\n",
+    "previous": "<red>«</red> ",
+    "next": " <green>»</green>"
   }
 }
