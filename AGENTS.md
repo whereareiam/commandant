@@ -20,6 +20,12 @@ language.
 - `commandant`: the entry point plugins depend on (`Commandant`, `AnnotatedCommands`, `Help`, `Pagination`), the exception
   handlers (`ExceptionHandlerRegistrar`), the cooldowns (`CommandCooldowns`) and the built-in permission
   formatters (`exception/CloudPermissionFormatters`).
+- `commandant-neoforge`: `CommandHandOver`, for a mod whose commands Cloud registers into the game's Brigadier tree.
+  The game reads a command before Cloud does and answers one it cannot run itself ("Unknown or incomplete
+  command"); the hand-over listens to NeoForge's `CommandEvent` and gives such a command, when its root is the
+  manager's, to Cloud, so that the plugin's exception handlers answer it. It compiles against Minecraft and
+  NeoForge through ModDevGradle, its tests run inside NeoForge, and its jar is a game library
+  (`FMLModType: GAMELIBRARY`). Cloud for NeoForge stays the mod's.
 - `build-logic`: the `commandant.java-common` convention every module applies (Java 21, the shared
   `compileOnly` dependencies, a module name per jar, publishing, the version from `VERSION`), and
   `commandant.package-ownership`, which the root project applies.

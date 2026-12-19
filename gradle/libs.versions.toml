@@ -12,6 +12,11 @@ configura = "2.1.0"
 # cloud
 cloud = "2.0.0"
 cloud-cooldown = "1.0.0-rc.1"
+# The one Cloud for NeoForge that loads on Minecraft 1.21.1; later ones need 1.21.9 and newer.
+cloud-neoforge = "2.0.0-beta.9"
+
+# neoforge: the NeoForge for Minecraft 1.21.1 that commandant-neoforge compiles and tests against
+neoforge = "21.1.252"
 
 # the Adventure Commandant's tests render Keystone's texts with
 adventure = "5.2.0"
@@ -41,6 +46,7 @@ configura = { group = "me.whereareiam", name = "configura", version.ref = "confi
 cloud-core = { group = "org.incendo", name = "cloud-core", version.ref = "cloud" }
 cloud-cooldowns = { group = "org.incendo", name = "cloud-processors-cooldown", version.ref = "cloud-cooldown" }
 cloud-annotations = { group = "org.incendo", name = "cloud-annotations", version.ref = "cloud" }
+cloud-neoforge = { group = "org.incendo", name = "cloud-neoforge", version.ref = "cloud-neoforge" }
 
 # adventure
 adventure-api = { group = "net.kyori", name = "adventure-api", version.ref = "adventure" }
