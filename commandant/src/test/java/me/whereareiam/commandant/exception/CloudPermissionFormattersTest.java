@@ -61,6 +61,18 @@ class CloudPermissionFormattersTest {
 	}
 
 	@Test
+	void minimalFormatterNamesEachNodeOnceAndLeavesOutNamelessParts() {
+		Permission permission = Permission.anyOf(
+				Permission.permission("arbor.command.maintenance"),
+				org.incendo.cloud.permission.PredicatePermission.of(sender -> true),
+				Permission.permission("arbor.command.maintenance"),
+				Permission.permission("arbor.command.help")
+		);
+
+		assertEquals("arbor.command.help | arbor.command.maintenance", CloudPermissionFormatters.minimal().format(permission));
+	}
+
+	@Test
 	void minimalFormatterHandlesEmptyPermission() {
 		assertEquals("", CloudPermissionFormatters.minimal().format(Permission.empty()));
 	}
