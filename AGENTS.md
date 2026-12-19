@@ -3,8 +3,8 @@
 Commandant applies definition-driven configuration to Cloud commands. A plugin reads its commands from Cloud's
 annotations with `AnnotatedCommands` (or its own parser) and hands them to Commandant, which applies a definition's aliases, usage, permission,
 description and cooldown, and registers them. It also builds help pages and pagination, tells senders why
-a command failed and enforces cooldowns, all through the plugin's Keystone 2 `Messenger`, in each sender's
-language.
+a command failed and enforces cooldowns, in each sender's language: the plugin's Keystone 2 `Messenger` (the cooldowns)
+or its reply to a sender, such as `messenger::send` (the exception handlers).
 
 ## Modules
 
