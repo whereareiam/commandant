@@ -10,12 +10,12 @@ import me.whereareiam.semantica.declaration.Default;
  */
 public interface HelpMessages {
 	/**
-	 * The heading above the commands.
+	 * The heading above the commands, with a blank line above and below it.
 	 *
 	 * @param host the name of the plugin whose help it is
 	 * @return the message
 	 */
-	@Default("<gold><bold>{host}</bold> <gray>commands")
+	@Default("\n <gold><bold>{host}</bold> <white>Command help\n")
 	Message title(String host);
 
 	/**
@@ -27,7 +27,7 @@ public interface HelpMessages {
 	 * @param description the command's description: a translated message or the text the command was given
 	 * @return the message
 	 */
-	@Default("<yellow>/{command}<gray>{arguments}</gray> <dark_gray>-</dark_gray> <white>{description}")
+	@Default("  <yellow>/{command}{arguments}</yellow> <dark_gray>- <white>{description}")
 	Message command(String command, Value arguments, Value description);
 
 	/**
@@ -36,7 +36,7 @@ public interface HelpMessages {
 	 * @param name the argument's name
 	 * @return the message
 	 */
-	@Default("<{name}>")
+	@Default("<gray>[{name}]</gray>")
 	Message argument(String name);
 
 	/**
@@ -45,7 +45,7 @@ public interface HelpMessages {
 	 * @param name the argument's name
 	 * @return the message
 	 */
-	@Default("[{name}]")
+	@Default("<gray>({name})</gray>")
 	Message optionalArgument(String name);
 
 	/**
@@ -53,6 +53,6 @@ public interface HelpMessages {
 	 *
 	 * @return the message
 	 */
-	@Default("<gray>There are no commands on this page.")
+	@Default("  <red>No commands found")
 	Message empty();
 }

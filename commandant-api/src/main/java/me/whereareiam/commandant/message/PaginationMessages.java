@@ -9,7 +9,8 @@ import me.whereareiam.semantica.declaration.Default;
  */
 public interface PaginationMessages {
 	/**
-	 * The page line.
+	 * The page line, with a blank line above and below it. The arrows bring their own spacing, so that a missing one
+	 * leaves no gap.
 	 *
 	 * @param current  the page shown
 	 * @param max      the last page
@@ -17,7 +18,7 @@ public interface PaginationMessages {
 	 * @param next     the arrow to the next page, {@link #next}, or empty where there is none
 	 * @return the message
 	 */
-	@Default("<gray>Page <white>{current}</white> of <white>{max}</white> {previous} {next}")
+	@Default("\n {previous}<white>Pagination</white> <gray>[{current}/{max}]</gray>{next}\n")
 	Message line(int current, int max, Value previous, Value next);
 
 	/**
@@ -27,7 +28,7 @@ public interface PaginationMessages {
 	 * @param page the page it opens
 	 * @return the message
 	 */
-	@Default("<gold>« Page {page}")
+	@Default("<red>«</red> ")
 	Message previous(int page);
 
 	/**
@@ -37,6 +38,6 @@ public interface PaginationMessages {
 	 * @param page the page it opens
 	 * @return the message
 	 */
-	@Default("<gold>Page {page} »")
+	@Default(" <green>»</green>")
 	Message next(int page);
 }
