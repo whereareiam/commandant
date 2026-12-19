@@ -69,9 +69,9 @@ class DefaultHelpBuilderTest {
 		show(messenger, help(Map.of("id", "module"), null, 7).build(List.of(status, module), 1));
 
 		assertEquals(List.of(
-				"Arbor commands",
-				"/arbor status - Shows the status",
-				"/arbor module <module> [page] - Shows a module"
+				"\n Arbor Command help\n",
+				"  /arbor status - Shows the status",
+				"  /arbor module [module] (page) - Shows a module"
 		), reader.lines());
 	}
 
@@ -86,7 +86,7 @@ class DefaultHelpBuilderTest {
 
 		show(messenger, help(Map.of(), null, 7).build(List.of(warp), 1));
 
-		assertEquals("/warp (name) - ", reader.lines().get(1));
+		assertEquals("  /warp (name) - ", reader.lines().get(1));
 	}
 
 	@Test
@@ -103,7 +103,7 @@ class DefaultHelpBuilderTest {
 
 		show(TestMessenger.create(), help(Map.of(), pagination, 1).build(List.of(command("alpha", "alpha"), command("bravo", "bravo")), 2));
 
-		assertEquals(List.of("Arbor commands", "/bravo - bravo", "Page 2 of 2 « Page 1 "), reader.lines());
+		assertEquals(List.of("\n Arbor Command help\n", "  /bravo - bravo", "\n « Pagination [2/2]\n"), reader.lines());
 		assertEquals(List.of("/arbor help 1"), reader.clickable());
 	}
 
@@ -141,7 +141,7 @@ class DefaultHelpBuilderTest {
 		assertEquals(Map.of("current", 2, "max", 3), numbers(secondPage.getLast()));
 		assertEquals(Map.of("current", 3, "max", 3), numbers(thirdPage.getLast()));
 		show(TestMessenger.create(), List.of(thirdPage.get(1)));
-		assertEquals(List.of("/golf - golf"), reader.lines());
+		assertEquals(List.of("  /golf - golf"), reader.lines());
 	}
 
 	private void show(Messenger<TestSender, Component> messenger, List<Message> lines) {
