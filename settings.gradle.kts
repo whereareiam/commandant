@@ -40,5 +40,6 @@ project(":commandant-common").projectDir = file("commandant-common")
 include(":commandant")
 project(":commandant").projectDir = file("commandant")
 
+// The platforms' sides, each in commandant-platform/ and named as it is published, commandant-<platform>.
 include(":commandant-neoforge")
-project(":commandant-neoforge").projectDir = file("commandant-neoforge")
+project(":commandant-neoforge").projectDir = file("commandant-platform/platform-neoforge")

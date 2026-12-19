@@ -29,12 +29,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * The game's tree mirrors the Cloud tree, as Cloud registers it on NeoForge: {@code /plugin area info},
- * {@code /plugin budget <amount>} and the alias {@code /pl}. The game's {@code /other} is no command of the manager's.
+ * {@code /plugin budget <amount>} and the alias {@code /pl}, and {@code /hidden area}, which only a sender of permission
+ * level 4 may use. The game's {@code /other} is no command of the manager's.
  */
 class CommandHandOverTest {
-	private static final CommandSourceStack SOURCE = new CommandSourceStack(
-			CommandSource.NULL, Vec3.ZERO, Vec2.ZERO, null, 4, "test", Component.literal("test"), null, null
-	);
+	private static final CommandSourceStack SOURCE = source(4);
 
 	private final CommandDispatcher<CommandSourceStack> game = new CommandDispatcher<>();
 	private final List<Class<?>> failures = new ArrayList<>();
@@ -55,6 +54,7 @@ class CommandHandOverTest {
 				.handler(context -> ran.add("area info")));
 		manager.command(manager.commandBuilder("plugin", "pl").literal("budget").required("amount", IntegerParser.integerParser())
 				.handler(context -> ran.add("budget")));
+		manager.command(manager.commandBuilder("hidden").literal("area").handler(context -> ran.add("hidden area")));
 		manager.exceptionController()
 				.registerHandler(InvalidSyntaxException.class, context -> failures.add(InvalidSyntaxException.class))
 				.registerHandler(ArgumentParseException.class, context -> failures.add(ArgumentParseException.class));
@@ -64,6 +64,8 @@ class CommandHandOverTest {
 			game.register(Commands.literal(root)
 					.then(Commands.literal("area").then(Commands.literal("info").executes(context -> 1)))
 					.then(Commands.literal("budget").then(Commands.argument("amount", IntegerArgumentType.integer()).executes(context -> 1))));
+		game.register(Commands.literal("hidden").requires(source -> source.hasPermission(4))
+				.then(Commands.literal("area").executes(context -> 1)));
 		game.register(Commands.literal("other"));
 	}
 
@@ -115,10 +117,28 @@ class CommandHandOverTest {
 		assertTrue(failures.isEmpty());
 	}
 
+	@Test
+	void aRootTheSenderMayNotSeeStaysHidden() {
+		CommandEvent refused = perform("hidden area", source(0));
+		CommandEvent allowed = perform("hidden", SOURCE);
+
+		assertFalse(refused.isCanceled());
+		assertTrue(allowed.isCanceled());
+		assertEquals(List.of(InvalidSyntaxException.class), failures);
+	}
+
 	private @NotNull CommandEvent perform(@NotNull String input) {
-		CommandEvent event = new CommandEvent(game.parse(input, SOURCE));
+		return perform(input, SOURCE);
+	}
+
+	private @NotNull CommandEvent perform(@NotNull String input, @NotNull CommandSourceStack source) {
+		CommandEvent event = new CommandEvent(game.parse(input, source));
 		handOver.perform(event);
 
 		return event;
+	}
+
+	private static @NotNull CommandSourceStack source(int level) {
+		return new CommandSourceStack(CommandSource.NULL, Vec3.ZERO, Vec2.ZERO, null, level, "test", Component.literal("test"), null, null);
 	}
 }
