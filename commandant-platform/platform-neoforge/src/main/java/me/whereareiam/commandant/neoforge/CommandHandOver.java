@@ -35,7 +35,7 @@ import java.util.Objects;
  *
  * <pre>{@code
  * NeoForgeServerCommandManager<S> manager = new NeoForgeServerCommandManager<>(coordinator, senders);
- * ExceptionHandlerRegistrar.register(manager, messenger);
+ * ExceptionHandlerRegistrar.register(manager, messenger::send);
  * CommandHandOver.register(manager, NeoForge.EVENT_BUS);
  * }</pre>
  *
