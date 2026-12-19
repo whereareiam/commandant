@@ -40,7 +40,7 @@ class ExceptionHandlerRegistrarTest {
 
 	@Test
 	void tellsAMissingPermissionAsCloudWritesIt() {
-		ExceptionHandlerRegistrar.register(commandManager, TestMessenger.create());
+		ExceptionHandlerRegistrar.register(commandManager, TestMessenger.create()::send);
 		commandManager.command(commandManager.commandBuilder("admin").permission("identica.admin").handler(context -> {}));
 
 		run("admin");
@@ -51,7 +51,7 @@ class ExceptionHandlerRegistrarTest {
 
 	@Test
 	void writesAMissingPermissionAsTheFormattingSays() {
-		ExceptionHandlerRegistrar.register(commandManager, TestMessenger.create(), ExceptionFormatting.builder()
+		ExceptionHandlerRegistrar.register(commandManager, TestMessenger.create()::send, ExceptionFormatting.builder()
 				.format(Permission.class, CloudPermissionFormatters.minimal())
 				.build());
 		commandManager.command(commandManager.commandBuilder("audit")
@@ -70,7 +70,7 @@ class ExceptionHandlerRegistrarTest {
 	void takesThePluginsOwnWording() {
 		Messenger<TestSender, Component> messenger = TestMessenger.create(new MemorySource("plugin")
 				.put(Locale.ENGLISH, "commandant.exception.no-permission", "Denied {permission}"));
-		ExceptionHandlerRegistrar.register(commandManager, messenger);
+		ExceptionHandlerRegistrar.register(commandManager, messenger::send);
 		commandManager.command(commandManager.commandBuilder("admin").permission("identica.admin").handler(context -> {}));
 
 		run("admin");
@@ -80,7 +80,7 @@ class ExceptionHandlerRegistrarTest {
 
 	@Test
 	void tellsTheSyntaxAndArgumentsThatCannotBeRead() {
-		ExceptionHandlerRegistrar.register(commandManager, TestMessenger.create());
+		ExceptionHandlerRegistrar.register(commandManager, TestMessenger.create()::send);
 		commandManager.command(commandManager.commandBuilder("warp").required("name", stringParser()).optional("page", integerParser()).handler(context -> {}));
 		commandManager.command(commandManager.commandBuilder("pages").required("page", integerParser()).handler(context -> {}));
 		commandManager.command(commandManager.commandBuilder("toggle").required("on", booleanParser()).handler(context -> {}));
@@ -98,7 +98,7 @@ class ExceptionHandlerRegistrarTest {
 
 	@Test
 	void tellsAFailingHandler() {
-		ExceptionHandlerRegistrar.register(commandManager, TestMessenger.create());
+		ExceptionHandlerRegistrar.register(commandManager, TestMessenger.create()::send);
 		commandManager.command(commandManager.commandBuilder("broken").handler(context -> {
 			throw new IllegalStateException("the vault is closed");
 		}));
