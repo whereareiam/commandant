@@ -34,7 +34,9 @@ public final class CloudPermissionFormatters {
 
 	/**
 	 * Returns a formatter that removes unnecessary wrapper parentheses while preserving mixed
-	 * {@code AND}/{@code OR} grouping semantics.
+	 * {@code AND}/{@code OR} grouping semantics. A node that a group names several times, as the root of several
+	 * commands of one node does, is written once, and a part without a name (a predicate permission without a key)
+	 * is left out.
 	 *
 	 * @return minimal permission formatter
 	 */
@@ -62,8 +64,10 @@ public final class CloudPermissionFormatters {
 			@NotNull ParentOperator parentOperator
 	) {
 		List<String> segments = new ArrayList<>(permissions.size());
-		for (Permission permission : permissions)
-			segments.add(format(permission, currentOperator));
+		for (Permission permission : permissions) {
+			String segment = format(permission, currentOperator);
+			if (!segment.isBlank() && !segments.contains(segment)) segments.add(segment);
+		}
 
 		segments.sort(SEGMENT_COMPARATOR);
 		String rendered = String.join(delimiter, segments);
