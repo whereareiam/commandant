@@ -13,6 +13,12 @@ pluginManagement {
     }
 }
 
+// The repositories of Minecraft and NeoForge, which commandant-neoforge compiles against, and ModDevGradle on the build's
+// classpath; declared here because the settings' repositories are preferred over a project's.
+plugins {
+    id("net.neoforged.moddev.repositories") version "2.0.148"
+}
+
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
 
@@ -21,6 +27,7 @@ dependencyResolutionManagement {
         maven("https://maven.whereareiam.me/release")
         maven("https://maven.whereareiam.me/development")
         maven("https://oss.sonatype.org/content/repositories/snapshots/")
+        maven("https://maven.neoforged.net/releases/")
     }
 }
 
@@ -32,3 +39,6 @@ project(":commandant-common").projectDir = file("commandant-common")
 
 include(":commandant")
 project(":commandant").projectDir = file("commandant")
+
+include(":commandant-neoforge")
+project(":commandant-neoforge").projectDir = file("commandant-neoforge")
