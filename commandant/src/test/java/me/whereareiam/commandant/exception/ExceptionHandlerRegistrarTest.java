@@ -39,21 +39,8 @@ class ExceptionHandlerRegistrarTest {
 	}
 
 	@Test
-	void tellsAMissingPermissionAsCloudWritesIt() {
+	void tellsAMissingPermissionByItsNodes() {
 		ExceptionHandlerRegistrar.register(commandManager, TestMessenger.create()::send);
-		commandManager.command(commandManager.commandBuilder("admin").permission("identica.admin").handler(context -> {}));
-
-		run("admin");
-
-		// Cloud hands over the command's permission inside the sender's requirement, written in parentheses.
-		assertEquals(List.of("You don't have \"(identica.admin)\" permission to use this command."), alice.lines());
-	}
-
-	@Test
-	void writesAMissingPermissionAsTheFormattingSays() {
-		ExceptionHandlerRegistrar.register(commandManager, TestMessenger.create()::send, ExceptionFormatting.builder()
-				.format(Permission.class, CloudPermissionFormatters.minimal())
-				.build());
 		commandManager.command(commandManager.commandBuilder("audit")
 				.permission(Permission.anyOf(
 						Permission.permission("identica.admin"),
@@ -67,6 +54,19 @@ class ExceptionHandlerRegistrarTest {
 	}
 
 	@Test
+	void writesAMissingPermissionAsTheFormattingSays() {
+		ExceptionHandlerRegistrar.register(commandManager, TestMessenger.create()::send, ExceptionFormatting.builder()
+				.format(Permission.class, CloudPermissionFormatters.raw())
+				.build());
+		commandManager.command(commandManager.commandBuilder("admin").permission("identica.admin").handler(context -> {}));
+
+		run("admin");
+
+		// Cloud hands over the command's permission inside the sender's requirement, written in parentheses.
+		assertEquals(List.of("You don't have \"(identica.admin)\" permission to use this command."), alice.lines());
+	}
+
+	@Test
 	void takesThePluginsOwnWording() {
 		Messenger<TestSender, Component> messenger = TestMessenger.create(new MemorySource("plugin")
 				.put(Locale.ENGLISH, "commandant.exception.no-permission", "Denied {permission}"));
@@ -75,7 +75,7 @@ class ExceptionHandlerRegistrarTest {
 
 		run("admin");
 
-		assertEquals(List.of("Denied (identica.admin)"), alice.lines());
+		assertEquals(List.of("Denied identica.admin"), alice.lines());
 	}
 
 	@Test

@@ -39,14 +39,17 @@ public final class ExceptionHandlerRegistrar {
 	}
 
 	/**
-	 * Registers the handlers, writing a missing permission as Cloud does.
+	 * Registers the handlers, writing a missing permission with {@link CloudPermissionFormatters#minimal()}: each node
+	 * once, without Cloud's parentheses around every one, such as {@code arbor.command.help | arbor.command.status}.
 	 *
 	 * @param commandManager the command manager whose failures are told
 	 * @param replies        sends a sender one of Commandant's texts in their language, such as {@code messenger::send}
 	 * @param <S>            the sender type
 	 */
 	public static <S> void register(@NotNull CommandManager<S> commandManager, @NotNull BiConsumer<S, Message> replies) {
-		register(commandManager, replies, ExceptionFormatting.defaults());
+		register(commandManager, replies, ExceptionFormatting.builder()
+				.format(Permission.class, CloudPermissionFormatters.minimal())
+				.build());
 	}
 
 	/**
