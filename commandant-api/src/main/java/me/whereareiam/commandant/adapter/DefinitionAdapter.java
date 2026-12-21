@@ -13,6 +13,13 @@ public interface DefinitionAdapter<T> {
 
 	@Nullable String getPermission(@NotNull T definition);
 
+	/**
+	 * Returns what the command does, as the help says it.
+	 *
+	 * @param definition the definition
+	 * @return the description; {@code null} or a blank one keeps the command's own, such as a
+	 *         {@code TranslatableDescription} or the text of {@code @CommandDescription}
+	 */
 	@Nullable String getDescription(@NotNull T definition);
 
 	@Nullable String getUsage(@NotNull T definition);

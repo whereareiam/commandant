@@ -137,7 +137,7 @@ public final class DefinitionParser<S, D> {
 			}
 
 			builder = applyArguments(builder, usageTokens, variableComponents, definition);
-			builder = applyMetadata(builder, definition, definitionId);
+			builder = applyMetadata(builder, definition, definitionId, parsedCommand);
 			builder = builder.handler(ctx -> parsedCommand.commandExecutionHandler().executeFuture(ctx));
 			builders.add(builder);
 		}
@@ -183,7 +183,7 @@ public final class DefinitionParser<S, D> {
 			builder = builder.literal(firstSuffix, restSuffixes);
 
 			builder = applyArguments(builder, usageTokens, variableComponents, definition);
-			builder = applyMetadata(builder, definition, definitionId);
+			builder = applyMetadata(builder, definition, definitionId, parsedCommand);
 			builder = builder.handler(ctx -> parsedCommand.commandExecutionHandler().executeFuture(ctx));
 			builders.add(builder);
 		}
@@ -257,14 +257,15 @@ public final class DefinitionParser<S, D> {
 	private Command.Builder<S> applyMetadata(
 			Command.Builder<S> builder,
 			D definition,
-			String definitionId
+			String definitionId,
+			Command<S> parsedCommand
 	) {
 		builder = builder.meta(CommandantKeys.DEFINITION_ID, definitionId);
 
 		String description = adapter.getDescription(definition);
-		if (description != null && !description.isBlank()) {
-			builder = builder.commandDescription(Description.of(description));
-		}
+		builder = description != null && !description.isBlank()
+				? builder.commandDescription(Description.of(description))
+				: builder.commandDescription(parsedCommand.commandDescription());
 
 		String permission = adapter.getPermission(definition);
 		if (permission != null && !permission.isBlank()) {
