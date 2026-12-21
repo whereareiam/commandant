@@ -8,6 +8,7 @@ import org.incendo.cloud.Command;
 import org.incendo.cloud.CommandManager;
 import org.incendo.cloud.execution.ExecutionCoordinator;
 import org.incendo.cloud.internal.CommandRegistrationHandler;
+import org.incendo.cloud.permission.Permission;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 import org.junit.jupiter.api.BeforeEach;
@@ -105,6 +106,88 @@ class CommandantTest {
 	void testBlankDefinitionDescriptionKeepsTheCommandsOwn() {
 		assertEquals(List.of("test.description", "test.description"), descriptions(""));
 		assertEquals(List.of("test.description", "test.description"), descriptions(null));
+	}
+
+	@Test
+	void testDefinitionPermissionReplacesTheCommandsOwn() {
+		assertEquals(List.of("admin.node", "admin.node"), permissions(Permission.of("own.permission"), "admin.node"));
+	}
+
+	@Test
+	void testBlankDefinitionPermissionKeepsTheCommandsOwn() {
+		Permission own = Permission.anyOf(Permission.of("own.permission"), Permission.of("own.other"));
+
+		for (String defined : new String[]{null, "", " "})
+			assertEquals(List.of(own.permissionString(), own.permissionString()), permissions(own, defined));
+	}
+
+	@Test
+	void testBlankDefinitionPermissionLeavesACommandWithoutOneOpen() {
+		assertEquals(List.of("", ""), permissions(Permission.empty(), ""));
+	}
+
+	@Test
+	@SuppressWarnings("unchecked")
+	void testDefinitionKeepsTheCommandsSenderType() {
+		Command<TestSender> command = (Command<TestSender>) (Command<?>) commandManager.commandBuilder("original")
+				.senderType(TestPlayer.class)
+				.meta(CommandantKeys.DEFINITION_ID, "test-def")
+				.handler(ctx -> {})
+				.build();
+
+		for (Command<TestSender> built : underBlankDefinition(command, null))
+			assertEquals(TestPlayer.class, built.senderType().orElseThrow().getType());
+
+		Command<TestSender> anySender = commandManager.commandBuilder("original")
+				.meta(CommandantKeys.DEFINITION_ID, "test-def")
+				.handler(ctx -> {})
+				.build();
+
+		for (Command<TestSender> built : underBlankDefinition(anySender, null))
+			assertEquals(anySender.senderType(), built.senderType());
+	}
+
+	@Test
+	void testDefinitionKeepsTheCommandsMetadata() {
+		Command<TestSender> command = commandManager.commandBuilder("original")
+				.meta(CommandantKeys.DEFINITION_ID, "test-def")
+				.meta(CustomKey.CUSTOM_VALUE, "custom")
+				.handler(ctx -> {})
+				.build();
+
+		for (Command<TestSender> built : underBlankDefinition(command, null)) {
+			assertEquals("custom", built.commandMeta().get(CustomKey.CUSTOM_VALUE));
+			assertEquals("test-def", built.commandMeta().get(CommandantKeys.DEFINITION_ID));
+		}
+	}
+
+	/** Returns the permissions a command declaring {@code own} gets under a definition naming {@code defined}. */
+	private List<String> permissions(Permission own, String defined) {
+		Command<TestSender> command = commandManager.commandBuilder("original")
+				.meta(CommandantKeys.DEFINITION_ID, "test-def")
+				.permission(own)
+				.handler(ctx -> {})
+				.build();
+
+		return underBlankDefinition(command, defined).stream()
+				.map(built -> built.commandPermission().permissionString())
+				.toList();
+	}
+
+	/** Builds a command under a definition with a single-word and a multi-word alias that names at most a permission. */
+	private List<Command<TestSender>> underBlankDefinition(Command<TestSender> command, String permission) {
+		TestDefinition definition = TestDefinition.builder()
+				.enabled(true)
+				.aliases(List.of("test", "admin test"))
+				.permission(permission)
+				.build();
+
+		List<Command<TestSender>> built = Commandant.process(command, commandManager)
+				.withDefinition(definition, new TestAdapter())
+				.build();
+		assertEquals(2, built.size());
+
+		return built;
 	}
 
 	/** Returns the descriptions a translated command gets under a definition with a single-word and a multi-word alias. */
@@ -310,6 +393,9 @@ class CommandantTest {
 	// Test helpers
 
 	static class TestSender {
+	}
+
+	static class TestPlayer extends TestSender {
 	}
 
 	static class CustomKey {
