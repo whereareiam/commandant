@@ -6,11 +6,26 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Reads a plugin's definitions for Commandant, which applies them to the commands they belong to.
+ * <p>
+ * A definition overrides what a command declared in code. A description, permission or cooldown it leaves out stays
+ * the command's own, and so do the command's sender type and metadata, which a definition cannot name.
+ *
+ * @param <T> definition type
+ */
 public interface DefinitionAdapter<T> {
 	boolean isEnabled(@NotNull T definition);
 
 	@Nullable List<String> getAliases(@NotNull T definition);
 
+	/**
+	 * Returns the permission a sender needs to run the command.
+	 *
+	 * @param definition the definition
+	 * @return the permission, which replaces the command's own; {@code null} or a blank one keeps the command's own,
+	 *         such as that of {@code @Permission}, and leaves a command that declared none open to everyone
+	 */
 	@Nullable String getPermission(@NotNull T definition);
 
 	/**
@@ -24,6 +39,13 @@ public interface DefinitionAdapter<T> {
 
 	@Nullable String getUsage(@NotNull T definition);
 
+	/**
+	 * Returns the command's cooldown.
+	 *
+	 * @param definition the definition
+	 * @return the cooldown, which replaces the command's own; {@code null} or one that does not apply keeps the
+	 *         cooldown the command declared in its metadata, if any
+	 */
 	@Nullable Cooldown getCooldown(@NotNull T definition);
 
 	@Nullable Map<String, String> getArguments(@NotNull T definition);
@@ -38,7 +60,7 @@ public interface DefinitionAdapter<T> {
 	 */
 	interface Cooldown {
 		/**
-		 * Returns whether the command has a cooldown.
+		 * Returns whether this cooldown applies to the command.
 		 *
 		 * @return {@code true} if the cooldown applies; a cooldown with a duration of zero or less never applies
 		 */

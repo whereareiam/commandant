@@ -7,6 +7,7 @@ import org.incendo.cloud.Command;
 import org.incendo.cloud.CommandManager;
 import org.incendo.cloud.component.CommandComponent;
 import org.incendo.cloud.description.Description;
+import org.incendo.cloud.key.CloudKey;
 import org.incendo.cloud.parser.ArgumentParser;
 import org.incendo.cloud.parser.ParserDescriptor;
 import org.incendo.cloud.permission.Permission;
@@ -19,7 +20,8 @@ import java.util.*;
  * Applies definition overrides to Cloud commands.
  * <p>
  * Takes a parsed command and applies definition-based configuration
- * (aliases, descriptions, permissions, usage, cooldown) to create the final command builders.
+ * (aliases, descriptions, permissions, usage, cooldown) to create the final command builders. What a definition
+ * leaves out stays as the command declared it: its description, permission, sender type and metadata.
  *
  * @param <S> sender type
  * @param <D> definition type
@@ -260,12 +262,12 @@ public final class DefinitionParser<S, D> {
 			String definitionId,
 			Command<S> parsedCommand
 	) {
+		builder = applyDeclaration(builder, parsedCommand);
 		builder = builder.meta(CommandantKeys.DEFINITION_ID, definitionId);
 
 		String description = adapter.getDescription(definition);
-		builder = description != null && !description.isBlank()
-				? builder.commandDescription(Description.of(description))
-				: builder.commandDescription(parsedCommand.commandDescription());
+		if (description != null && !description.isBlank())
+			builder = builder.commandDescription(Description.of(description));
 
 		String permission = adapter.getPermission(definition);
 		if (permission != null && !permission.isBlank()) {
@@ -277,6 +279,21 @@ public final class DefinitionParser<S, D> {
 			builder = DefinitionCooldown.apply(builder, cooldown, definitionId);
 
 		return builder;
+	}
+
+	/** Gives the builder what the parsed command declared itself, for the definition to override. */
+	@SuppressWarnings("unchecked")
+	private Command.Builder<S> applyDeclaration(Command.Builder<S> builder, Command<S> parsedCommand) {
+		for (Map.Entry<CloudKey<?>, ?> meta : parsedCommand.commandMeta().all().entrySet())
+			builder = builder.meta((CloudKey<Object>) meta.getKey(), meta.getValue());
+
+		TypeToken<? extends S> senderType = parsedCommand.senderType().orElse(null);
+		if (senderType != null)
+			builder = (Command.Builder<S>) builder.senderType(senderType);
+
+		return builder
+				.commandDescription(parsedCommand.commandDescription())
+				.permission(parsedCommand.commandPermission());
 	}
 
 	private Map<String, CommandComponent<S>> extractVariableComponents(Command<S> parsedCommand) {

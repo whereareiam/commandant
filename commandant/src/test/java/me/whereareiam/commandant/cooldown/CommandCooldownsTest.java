@@ -9,6 +9,8 @@ import org.incendo.cloud.Command;
 import org.incendo.cloud.CommandManager;
 import org.incendo.cloud.execution.ExecutionCoordinator;
 import org.incendo.cloud.internal.CommandRegistrationHandler;
+import org.incendo.cloud.processors.cooldown.Cooldown;
+import org.incendo.cloud.processors.cooldown.DurationFunction;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.junit.jupiter.api.AfterEach;
@@ -168,6 +170,23 @@ class CommandCooldownsTest {
 		run(block, "spawn");
 
 		assertEquals(2, executions.get("spawn"));
+	}
+
+	@Test
+	void keepsTheCooldownACommandDeclaresUnderADefinitionWhoseOwnDoesNotApply() {
+		Command<TestSender> command = commandManager.commandBuilder("original")
+				.meta(CommandantKeys.DEFINITION_ID, "spawn")
+				.apply(Cooldown.of(DurationFunction.constant(Duration.ofSeconds(3))))
+				.handler(context -> executions.merge("spawn", 1, Integer::sum))
+				.build();
+		Commandant.process(command, commandManager)
+				.withDefinition(new TestDefinition(List.of("spawn"), new TestCooldown(false, 10, "")), new TestAdapter())
+				.register();
+		TestSender alice = TestSender.player("Alice");
+
+		run(alice, "spawn");
+		run(alice, "spawn");
+		assertEquals(1, executions.get("spawn"));
 	}
 
 	private void register(
