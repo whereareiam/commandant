@@ -2,6 +2,8 @@ package me.whereareiam.commandant;
 
 import me.whereareiam.commandant.adapter.DefinitionAdapter;
 import me.whereareiam.commandant.key.CommandantKeys;
+import me.whereareiam.commandant.model.TranslatableDescription;
+import me.whereareiam.semantica.Message;
 import org.incendo.cloud.Command;
 import org.incendo.cloud.CommandManager;
 import org.incendo.cloud.execution.ExecutionCoordinator;
@@ -92,6 +94,38 @@ class CommandantTest {
 
 		// Should create builders for each alias
 		assertEquals(2, builders.size());
+	}
+
+	@Test
+	void testDefinitionDescriptionReplacesTheCommandsOwn() {
+		assertEquals(List.of("Worded by an admin", "Worded by an admin"), descriptions("Worded by an admin"));
+	}
+
+	@Test
+	void testBlankDefinitionDescriptionKeepsTheCommandsOwn() {
+		assertEquals(List.of("test.description", "test.description"), descriptions(""));
+		assertEquals(List.of("test.description", "test.description"), descriptions(null));
+	}
+
+	/** Returns the descriptions a translated command gets under a definition with a single-word and a multi-word alias. */
+	private List<String> descriptions(String defined) {
+		TestDefinition definition = TestDefinition.builder()
+				.enabled(true)
+				.aliases(List.of("test", "admin test"))
+				.description(defined)
+				.build();
+
+		Command<TestSender> command = commandManager.commandBuilder("original")
+				.meta(CommandantKeys.DEFINITION_ID, "test-def")
+				.commandDescription(TranslatableDescription.of(Message.of("test.description")))
+				.handler(ctx -> {})
+				.build();
+
+		return Commandant.process(command, commandManager)
+				.withDefinition(definition, new TestAdapter())
+				.build().stream()
+				.map(built -> built.commandDescription().description().textDescription())
+				.toList();
 	}
 
 	@Test
