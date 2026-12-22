@@ -25,7 +25,7 @@ import java.util.function.Function;
 /**
  * Tells a sender why their command failed, in their language, as the plugin replies to its senders: a missing
  * permission, a wrong syntax, an argument that could not be read, the wrong kind of sender, or a failing handler. The
- * texts are Commandant's {@code commandant.exception.*} (see {@link ExceptionMessages}), which the plugin may word
+ * texts are Commandant's {@code command.error.*} (see {@link ExceptionMessages}), which the plugin may word
  * anew in its own files. A plugin whose Keystone messenger speaks the manager's senders replies through it; one whose
  * senders wrap the messenger's, such as a sender of its own around the platform's, replies through them.
  * <pre>{@code

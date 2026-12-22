@@ -13,8 +13,8 @@ import java.util.Objects;
 import java.util.function.IntFunction;
 
 /**
- * Creates a {@link HelpBuilder}: a help made of Commandant's translated messages ({@code commandant.help.*} and
- * {@code commandant.pagination.*}, see {@link CommandantMessages}), which Keystone shows in each reader's language.
+ * Creates a {@link HelpBuilder}: a help made of Commandant's translated messages ({@code command.help.*} and
+ * {@code command.help.pagination.*}, see {@link CommandantMessages}), which Keystone shows in each reader's language.
  *
  * <pre>{@code
  * HelpBuilder<S> help = Help.<S>builder()

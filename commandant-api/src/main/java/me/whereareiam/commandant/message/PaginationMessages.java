@@ -5,7 +5,7 @@ import me.whereareiam.semantica.Value;
 import me.whereareiam.semantica.declaration.Default;
 
 /**
- * The page line of a paginated list, such as the help, {@code commandant.pagination.*}.
+ * The page line of a paginated list, such as the help, {@code command.help.pagination.*}.
  */
 public interface PaginationMessages {
 	/**

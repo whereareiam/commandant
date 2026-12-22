@@ -10,7 +10,7 @@ dependencies {
     api(libs.keystone.api)
 
     // Commandant's own texts, declared in CommandantMessages: their implementation and their English defaults
-    // (META-INF/semantica/en/commandant.json) are written when it compiles.
+    // (META-INF/semantica/en/command/) are written when it compiles.
     annotationProcessor(libs.semantica.processor)
 
     // A real Keystone messenger over test senders, with Semantica reading Commandant's defaults, for every module's tests

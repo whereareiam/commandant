@@ -2,10 +2,12 @@ package me.whereareiam.commandant.message;
 
 import me.whereareiam.semantica.Message;
 import me.whereareiam.semantica.declaration.Default;
+import me.whereareiam.semantica.declaration.Messages;
 
 /**
- * What a sender is told when a command fails, {@code commandant.exception.*}.
+ * What a sender is told when a command fails, {@code command.error.*}.
  */
+@Messages("command.error")
 public interface ExceptionMessages {
 	/**
 	 * The sender lacks the command's permission.

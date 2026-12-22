@@ -4,7 +4,6 @@ import me.whereareiam.commandant.adapter.DefinitionAdapter;
 import me.whereareiam.commandant.common.parsing.DefinitionParser;
 import me.whereareiam.commandant.key.CommandantKeys;
 import me.whereareiam.commandant.message.CommandantMessages;
-import me.whereareiam.commandant.message.GeneratedCommandantMessages;
 import org.incendo.cloud.Command;
 import org.incendo.cloud.CommandManager;
 import org.jetbrains.annotations.NotNull;
@@ -42,7 +41,7 @@ import java.util.function.Consumer;
  * }</pre>
  */
 public final class Commandant {
-	private static final CommandantMessages MESSAGES = new GeneratedCommandantMessages();
+	private static final CommandantMessages MESSAGES = new CommandantMessages();
 
 	/**
 	 * Returns Commandant's own texts, which its help, exceptions and cooldowns send, for a plugin that sends one of
