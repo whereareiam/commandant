@@ -8,6 +8,8 @@ import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.BusBuilder;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.CommandEvent;
 import org.incendo.cloud.CommandManager;
 import org.incendo.cloud.SenderMapper;
@@ -38,11 +40,12 @@ class CommandHandOverTest {
 	private final CommandDispatcher<CommandSourceStack> game = new CommandDispatcher<>();
 	private final List<Class<?>> failures = new ArrayList<>();
 	private final List<String> ran = new ArrayList<>();
+	private CommandManager<CommandSourceStack> manager;
 	private CommandHandOver<CommandSourceStack> handOver;
 
 	@BeforeEach
 	void setUp() {
-		CommandManager<CommandSourceStack> manager = new CommandManager<>(
+		manager = new CommandManager<>(
 				ExecutionCoordinator.simpleCoordinator(), CommandRegistrationHandler.nullCommandRegistrationHandler()
 		) {
 			@Override
@@ -124,6 +127,19 @@ class CommandHandOverTest {
 
 		assertFalse(refused.isCanceled());
 		assertTrue(allowed.isCanceled());
+		assertEquals(List.of(InvalidSyntaxException.class), failures);
+	}
+
+	@Test
+	void anyManagerIsHandedItsCommandsUntilItIsClosed() throws Exception {
+		IEventBus bus = BusBuilder.builder().build();
+		AutoCloseable registration = CommandHandOver.register(manager, SenderMapper.identity(), bus);
+		CommandEvent registered = bus.post(new CommandEvent(game.parse("plugin nope", SOURCE)));
+		registration.close();
+		CommandEvent closed = bus.post(new CommandEvent(game.parse("plugin nope", SOURCE)));
+
+		assertTrue(registered.isCanceled());
+		assertFalse(closed.isCanceled());
 		assertEquals(List.of(InvalidSyntaxException.class), failures);
 	}
 

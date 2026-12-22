@@ -26,7 +26,8 @@ or its reply to a sender, such as `messenger::send` (the exception handlers).
     The game reads a command before Cloud does and answers one it cannot run itself ("Unknown or incomplete
     command"); the hand-over listens to NeoForge's `CommandEvent` and gives such a command, when its root is the
     manager's and the sender may see it, to Cloud, so that the plugin's exception handlers answer it; a root the
-    sender may use none of stays hidden, as the game hides it. It compiles against Minecraft and NeoForge through
+    sender may use none of stays hidden, as the game hides it. It takes Cloud's manager for NeoForge, or any manager
+    with its sender mapper, and hands over until what `register` returns is closed. It compiles against Minecraft and NeoForge through
     ModDevGradle, its tests run inside NeoForge, and its jar is a game library (`FMLModType: GAMELIBRARY`). Cloud
     for NeoForge stays the mod's.
 - `build-logic`: the `commandant.java-common` convention every module applies (Java 21, the shared
