@@ -10,9 +10,10 @@ or its reply to a sender, such as `messenger::send` (the exception handlers).
 
 - `commandant-api`: what plugins use. The `@Definition` annotation, the `DefinitionAdapter` contract, the
   help and pagination builders, `TranslatableDescription`, the command metadata keys (`key/CommandantKeys`), exception formatting, and Commandant's own texts:
-  the Semantica `@Messages` interface `message/CommandantMessages` with its groups `ExceptionMessages`,
-  `HelpMessages` and `PaginationMessages`. The `semantica-processor` writes `GeneratedCommandantMessages` and
-  the English defaults (`META-INF/semantica/en/commandant.json`) when it compiles; Semantica's Gradle plugin
+  `message/CommandantMessages` hands out the Semantica `@Messages` interfaces `ExceptionMessages` (`command.error.*`)
+  and `HelpMessages` (`command.help.*`, with the group `PaginationMessages`). Their keys name what they are about and
+  never the library, because an administrator reads them as file names. The `semantica-processor` writes the
+  `Generated...` classes and the English defaults (`META-INF/semantica/en/command/`) when it compiles; Semantica's Gradle plugin
   exports them into `translations/en/` and `check` fails while that file is behind. Its test fixtures
   (`fixture/TestMessenger`, `TestSender`) give every module's tests a real Keystone messenger whose Semantica
   reads Commandant's defaults. Public API: every change is compatibility-sensitive and needs complete Javadocs.

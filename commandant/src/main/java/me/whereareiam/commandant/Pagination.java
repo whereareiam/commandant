@@ -9,7 +9,7 @@ import java.util.function.IntFunction;
 
 /**
  * Creates a {@link PaginationBuilder}, for a paginated list of a plugin's own. The help makes its own pagination; see
- * {@link Help}. Its texts are Commandant's {@code commandant.pagination.*}.
+ * {@link Help}. Its texts are Commandant's {@code command.help.pagination.*}.
  *
  * <pre>{@code
  * PaginationBuilder pagination = Pagination.builder()
@@ -101,7 +101,7 @@ public final class Pagination {
 		@NotNull
 		public PaginationBuilder build() {
 			return new DefaultPaginationBuilder(
-					Commandant.messages().pagination(),
+					Commandant.messages().help().pagination(),
 					pageCommand,
 					showIfOnePage,
 					showPreviousOnFirst,

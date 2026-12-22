@@ -3,7 +3,7 @@ package me.whereareiam.commandant.common;
 import me.whereareiam.commandant.builder.PaginationBuilder;
 import me.whereareiam.commandant.fixture.TestMessenger;
 import me.whereareiam.commandant.fixture.TestSender;
-import me.whereareiam.commandant.message.GeneratedCommandantMessages;
+import me.whereareiam.commandant.message.CommandantMessages;
 import me.whereareiam.commandant.message.PaginationMessages;
 import me.whereareiam.keystone.Messenger;
 import net.kyori.adventure.text.Component;
@@ -15,7 +15,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class DefaultPaginationBuilderTest {
-	private static final PaginationMessages MESSAGES = new GeneratedCommandantMessages().pagination();
+	private static final PaginationMessages MESSAGES = new CommandantMessages().help().pagination();
 
 	private final Messenger<TestSender, Component> messenger = TestMessenger.create();
 	private final TestSender reader = TestSender.player("Alice");

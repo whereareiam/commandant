@@ -1,6 +1,6 @@
 package me.whereareiam.commandant.message;
 
-import me.whereareiam.semantica.declaration.Messages;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Commandant's own texts: what a sender is told when a command fails, and the help with its page line. Their English
@@ -13,28 +13,31 @@ import me.whereareiam.semantica.declaration.Messages;
  *         .layer(Layer.of(FileSource.of(dataFolder.resolve("languages"), configura), Layer.OVERRIDES))
  *         .build();
  * }</pre>
- * Their keys start with {@code commandant.}, such as {@code commandant.exception.no-permission}.
+ * Their keys name what they are about instead of the library, because an administrator reads them as file names:
+ * {@code command.error.*} is {@code command/error.yml} and {@code command.help.*} is {@code command/help.yml} in a
+ * languages folder. A plugin's own texts may stand beside them, under any other name below {@code command}.
  */
-@Messages("commandant")
-public interface CommandantMessages {
+public final class CommandantMessages {
+	private final ExceptionMessages exception = new GeneratedExceptionMessages();
+	private final HelpMessages help = new GeneratedHelpMessages();
+
 	/**
 	 * Returns the texts of a command that fails.
 	 *
-	 * @return the texts, {@code commandant.exception.*}
+	 * @return the texts, {@code command.error.*}
 	 */
-	ExceptionMessages exception();
+	@NotNull
+	public ExceptionMessages exception() {
+		return exception;
+	}
 
 	/**
 	 * Returns the texts of the help.
 	 *
-	 * @return the texts, {@code commandant.help.*}
+	 * @return the texts, {@code command.help.*}
 	 */
-	HelpMessages help();
-
-	/**
-	 * Returns the texts of a page line.
-	 *
-	 * @return the texts, {@code commandant.pagination.*}
-	 */
-	PaginationMessages pagination();
+	@NotNull
+	public HelpMessages help() {
+		return help;
+	}
 }

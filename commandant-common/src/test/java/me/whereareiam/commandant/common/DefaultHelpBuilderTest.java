@@ -5,7 +5,6 @@ import me.whereareiam.commandant.builder.HelpBuilder;
 import me.whereareiam.commandant.fixture.TestMessenger;
 import me.whereareiam.commandant.fixture.TestSender;
 import me.whereareiam.commandant.message.CommandantMessages;
-import me.whereareiam.commandant.message.GeneratedCommandantMessages;
 import me.whereareiam.commandant.model.TranslatableDescription;
 import me.whereareiam.keystone.Messenger;
 import me.whereareiam.semantica.Message;
@@ -31,7 +30,7 @@ import static org.incendo.cloud.parser.standard.StringParser.stringParser;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class DefaultHelpBuilderTest {
-	private static final CommandantMessages MESSAGES = new GeneratedCommandantMessages();
+	private static final CommandantMessages MESSAGES = new CommandantMessages();
 
 	private final TestSender reader = TestSender.player("Alice");
 	private CommandManager<TestSender> commandManager;
@@ -82,7 +81,7 @@ class DefaultHelpBuilderTest {
 				.handler(context -> {})
 				.build();
 		Messenger<TestSender, Component> messenger = TestMessenger.create(new MemorySource("plugin")
-				.put(Locale.ENGLISH, "commandant.help.argument", "({name})"));
+				.put(Locale.ENGLISH, "command.help.argument", "({name})"));
 
 		show(messenger, help(Map.of(), null, 7).build(List.of(warp), 1));
 
@@ -99,7 +98,7 @@ class DefaultHelpBuilderTest {
 
 	@Test
 	void addsThePageLineUnderTheCommands() {
-		DefaultPaginationBuilder pagination = new DefaultPaginationBuilder(MESSAGES.pagination(), page -> "/arbor help " + page, false, false, false);
+		DefaultPaginationBuilder pagination = new DefaultPaginationBuilder(MESSAGES.help().pagination(), page -> "/arbor help " + page, false, false, false);
 
 		show(TestMessenger.create(), help(Map.of(), pagination, 1).build(List.of(command("alpha", "alpha"), command("bravo", "bravo")), 2));
 
@@ -129,7 +128,7 @@ class DefaultHelpBuilderTest {
 				MESSAGES.help(),
 				"Arbor",
 				Map.of(),
-				new DefaultPaginationBuilder(MESSAGES.pagination(), null, false, false, false),
+				new DefaultPaginationBuilder(MESSAGES.help().pagination(), null, false, false, false),
 				3,
 				true,
 				true

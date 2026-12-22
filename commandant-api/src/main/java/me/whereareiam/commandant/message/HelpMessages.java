@@ -3,11 +3,13 @@ package me.whereareiam.commandant.message;
 import me.whereareiam.semantica.Message;
 import me.whereareiam.semantica.Value;
 import me.whereareiam.semantica.declaration.Default;
+import me.whereareiam.semantica.declaration.Messages;
 
 /**
- * The help, {@code commandant.help.*}: a heading, a line for each command and the page line of
+ * The help, {@code command.help.*}: a heading, a line for each command and the page line of
  * {@link PaginationMessages}.
  */
+@Messages("command.help")
 public interface HelpMessages {
 	/**
 	 * The heading above the commands, with a blank line above and below it.
@@ -55,4 +57,11 @@ public interface HelpMessages {
 	 */
 	@Default("  <red>No commands found")
 	Message empty();
+
+	/**
+	 * Returns the texts of a page line, which any paginated list may show.
+	 *
+	 * @return the texts, {@code command.help.pagination.*}
+	 */
+	PaginationMessages pagination();
 }

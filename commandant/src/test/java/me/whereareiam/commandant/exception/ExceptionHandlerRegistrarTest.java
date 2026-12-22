@@ -69,7 +69,7 @@ class ExceptionHandlerRegistrarTest {
 	@Test
 	void takesThePluginsOwnWording() {
 		Messenger<TestSender, Component> messenger = TestMessenger.create(new MemorySource("plugin")
-				.put(Locale.ENGLISH, "commandant.exception.no-permission", "Denied {permission}"));
+				.put(Locale.ENGLISH, "command.error.no-permission", "Denied {permission}"));
 		ExceptionHandlerRegistrar.register(commandManager, messenger::send);
 		commandManager.command(commandManager.commandBuilder("admin").permission("identica.admin").handler(context -> {}));
 

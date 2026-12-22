@@ -8,7 +8,7 @@ Commandant 2.0.0 is built on Keystone 2: the help, its page line, the reasons a 
 
 ## Highlights
 
-* `CommandantMessages` declares every text of Commandant (`commandant.exception.*`, `commandant.help.*`, `commandant.pagination.*`) with its English default; a plugin adds them as Semantica's lowest layer with `ClasspathSource.of(CommandantMessages.class, configura)` and overrides any of them in any language.
+* `CommandantMessages` declares every text of Commandant (`command.error.*`, `command.help.*`, `command.help.pagination.*`) with its English default; a plugin adds them as Semantica's lowest layer with `ClasspathSource.of(CommandantMessages.class, configura)` and overrides any of them in any language.
 * `ExceptionHandlerRegistrar.register(manager, messenger::send)` tells a missing permission by its nodes, each once (`CloudPermissionFormatters.minimal()`, which `ExceptionFormatting` replaces), a wrong syntax, an argument that cannot be read, the wrong sender and a failing handler as the plugin replies to its senders, on Cloud's own exception controller; a plugin whose senders wrap the messenger's passes their own reply, such as `PluginSender::send`.
 * On NeoForge, `CommandHandOver.register(manager, NeoForge.EVENT_BUS)` (`commandant-neoforge`) hands a command of the plugin's the game cannot run to Cloud, so that the sender hears Commandant's reason instead of the game's "Unknown or incomplete command".
 * `HelpBuilder.build` returns the page's lines as messages: the heading, a line per command with each argument its own text, a translated description for a `TranslatableDescription`, and a page line whose arrows run the page command when clicked.
@@ -18,10 +18,10 @@ Commandant 2.0.0 is built on Keystone 2: the help, its page line, the reasons a 
 ## Upgrading
 
 * Build a Keystone 2 messenger over the senders of the command manager and pass `messenger::send` to `ExceptionHandlerRegistrar.register` and the messenger to `CommandCooldowns.register`; `SerializerEngine`, `AudienceProvider`, `ExceptionMessages`, `ExceptionMessageKeys`, `MessageResolver`, `Console` and cloud-minecraft-extras are no longer used.
-* Add Commandant's defaults to the plugin's Semantica: `.layer(Layer.of(ClasspathSource.of(CommandantMessages.class, configura), Layer.DEFAULTS))`. Texts written for 1.x move to the plugin's language files under their new keys, such as `commandant.exception.no-permission` with `{permission}` instead of `{content}`.
-* Build help with `Help.<S>builder().host(name).pageCommand(page -> "/<command> help " + page).build()` and send each line: `help.build(commands, page).forEach(line -> messenger.send(sender, line))`. `Pagination.builder()` takes no prefix; its texts are `commandant.pagination.*`.
+* Add Commandant's defaults to the plugin's Semantica: `.layer(Layer.of(ClasspathSource.of(CommandantMessages.class, configura), Layer.DEFAULTS))`. Texts written for 1.x move to the plugin's language files under their new keys, such as `command.error.no-permission` with `{permission}` instead of `{content}`.
+* Build help with `Help.<S>builder().host(name).pageCommand(page -> "/<command> help " + page).build()` and send each line: `help.build(commands, page).forEach(line -> messenger.send(sender, line))`. `Pagination.builder()` takes no prefix; its texts are `command.help.pagination.*`.
 * `TranslatableDescription.of(message)` takes a declared Semantica message instead of a key.
-* `CommandantSyntaxFormatter` is removed: the syntax in `commandant.exception.invalid-syntax` is Cloud's own, as text.
+* `CommandantSyntaxFormatter` is removed: the syntax in `command.error.invalid-syntax` is Cloud's own, as text.
 * Commandant now brings `cloud-core` and `cloud-annotations` along as dependencies. A plugin that shades Commandant excludes them where its platform provides Cloud; a plugin's own parser over a copy of Cloud's annotations is replaced by `AnnotatedCommands`.
 * A definition whose permission is blank or missing keeps the permission its command declares, such as `@Permission`; before, it opened the command to everyone. A command meant for everyone declares no permission in code. The command's sender type and metadata are kept too.
 * A definition with a cooldown needs `org.incendo:cloud-processors-cooldown` at runtime.

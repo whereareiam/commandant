@@ -23,7 +23,7 @@ import java.util.concurrent.ScheduledExecutorService;
  * {@link Commandant#process Commandant} marks a command with the cooldown of its definition; this class registers the
  * postprocessor on the command manager that keeps a sender from running such a command again until the cooldown is
  * over, and tells the sender how long to wait, in their language, with Commandant's
- * {@code commandant.exception.cooldown}. Cooldowns are kept per sender, by the unique id the plugin's Keystone
+ * {@code command.error.cooldown}. Cooldowns are kept per sender, by the unique id the plugin's Keystone
  * messenger sees, in memory only: they do not survive a restart, and {@link #clear(UUID)} ends a sender's cooldowns
  * early. The console and senders without an id, such as command blocks, never wait. A command is put on cooldown as
  * soon as it passes parsing and permission checks, whatever its handler does afterwards.

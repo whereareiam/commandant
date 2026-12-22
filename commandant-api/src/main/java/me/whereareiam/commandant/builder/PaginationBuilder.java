@@ -7,7 +7,7 @@ import java.util.Optional;
 
 /**
  * Builds the page line of a paginated list: the current and last page, and arrows to the pages around it, which run
- * the page command when clicked. The line is Commandant's translated message {@code commandant.pagination.line}.
+ * the page command when clicked. The line is Commandant's translated message {@code command.help.pagination.line}.
  */
 public interface PaginationBuilder {
 	/**

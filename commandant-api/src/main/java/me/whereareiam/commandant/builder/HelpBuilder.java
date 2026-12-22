@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * Builds a page of help: a heading, a line for each command with its arguments and description, and a page line. The
- * page is made of Commandant's translated messages ({@code commandant.help.*} and {@code commandant.pagination.*}),
+ * page is made of Commandant's translated messages ({@code command.help.*} and {@code command.help.pagination.*}),
  * so Keystone shows it in each reader's language.
  *
  * <pre>{@code

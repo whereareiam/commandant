@@ -1,0 +1,12 @@
+{
+  "title": "\n <gold><bold>{host}</bold> <white>Command help\n",
+  "command": "  <yellow>/{command}{arguments}</yellow> <dark_gray>- <white>{description}",
+  "argument": "<gray>[{name}]</gray>",
+  "optional-argument": "<gray>({name})</gray>",
+  "empty": "  <red>No commands found",
+  "pagination": {
+    "line": "\n {previous}<white>Pagination</white> <gray>[{current}/{max}]</gray>{next}\n",
+    "previous": "<red>«</red> ",
+    "next": " <green>»</green>"
+  }
+}
