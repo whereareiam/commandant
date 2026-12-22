@@ -15,6 +15,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Locale;
 import java.util.Objects;
+import java.util.function.Consumer;
 
 /**
  * Hands a command the game cannot run to Cloud, when its root is one of the manager's, so that the sender is told what
@@ -51,15 +52,36 @@ public final class CommandHandOver<C> {
 	}
 
 	/**
-	 * Hands the commands of the manager the game cannot run to the manager, for as long as the mod runs.
+	 * Hands the commands of Cloud's manager for NeoForge the game cannot run to that manager.
 	 *
 	 * @param manager the mod's Cloud command manager
 	 * @param gameBus the game's event bus, {@code NeoForge.EVENT_BUS}
 	 * @param <C>     the manager's sender type
+	 * @return closes to hand nothing over any more; a mod whose commands stay as long as it runs keeps it open
 	 */
-	public static <C> void register(@NotNull NeoForgeCommandManager<C> manager, @NotNull IEventBus gameBus) {
-		CommandHandOver<C> handOver = new CommandHandOver<>(manager, manager.senderMapper());
-		gameBus.addListener(CommandEvent.class, handOver::perform);
+	public static <C> @NotNull AutoCloseable register(@NotNull NeoForgeCommandManager<C> manager, @NotNull IEventBus gameBus) {
+		return register(manager, manager.senderMapper(), gameBus);
+	}
+
+	/**
+	 * Hands the commands of any Cloud manager the game cannot run to that manager, such as one a mod shows in the
+	 * game's tree itself, for as long as a part of the mod runs.
+	 *
+	 * @param manager the Cloud command manager, whose roots are in the game's tree
+	 * @param senders makes the manager's sender of the game's
+	 * @param gameBus the game's event bus, {@code NeoForge.EVENT_BUS}
+	 * @param <C>     the manager's sender type
+	 * @return closes to hand nothing over any more
+	 */
+	public static <C> @NotNull AutoCloseable register(
+			@NotNull CommandManager<C> manager,
+			@NotNull SenderMapper<CommandSourceStack, C> senders,
+			@NotNull IEventBus gameBus
+	) {
+		Consumer<CommandEvent> listener = new CommandHandOver<>(manager, senders)::perform;
+		gameBus.addListener(CommandEvent.class, listener);
+
+		return () -> gameBus.unregister(listener);
 	}
 
 	/**
