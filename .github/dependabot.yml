@@ -34,6 +34,10 @@ updates:
       # Builds named dev-<commit> have no order, so none of them is an update. Dependabot places them below 0.
       - dependency-name: "me.whereareiam*"
         versions: ["(,0)"]
+      # The NeoForge module stays on the one Cloud for NeoForge that loads on Minecraft 1.21.1; later ones need 1.21.9
+      # and newer.
+      - dependency-name: "org.incendo:cloud-neoforge"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
     groups:
       # The exception: our own libraries share one pull request, major updates included.
       own-libraries:
