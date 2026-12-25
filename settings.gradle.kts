@@ -16,7 +16,7 @@ pluginManagement {
 // The repositories of Minecraft and NeoForge, which commandant-neoforge compiles against, and ModDevGradle on the build's
 // classpath; declared here because the settings' repositories are preferred over a project's.
 plugins {
-    id("net.neoforged.moddev.repositories") version "2.0.148"
+    id("net.neoforged.moddev.repositories") version "2.0.151"
 }
 
 dependencyResolutionManagement {
