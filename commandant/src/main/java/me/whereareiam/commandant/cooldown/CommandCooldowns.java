@@ -3,6 +3,7 @@ package me.whereareiam.commandant.cooldown;
 import me.whereareiam.commandant.Commandant;
 import me.whereareiam.keystone.Messenger;
 import me.whereareiam.keystone.Recipient;
+import me.whereareiam.semantica.Message;
 import org.incendo.cloud.CommandManager;
 import org.incendo.cloud.processors.cooldown.CooldownConfiguration;
 import org.incendo.cloud.processors.cooldown.CooldownManager;
@@ -16,19 +17,20 @@ import java.util.HashMap;
 import java.util.UUID;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
+import java.util.function.BiConsumer;
 
 /**
  * Enforces the cooldowns that definitions give their commands.
  * <p>
  * {@link Commandant#process Commandant} marks a command with the cooldown of its definition; this class registers the
  * postprocessor on the command manager that keeps a sender from running such a command again until the cooldown is
- * over, and tells the sender how long to wait, in their language, with Commandant's
+ * over, and tells the sender how long to wait, as the plugin replies to its senders, with Commandant's
  * {@code command.error.cooldown}. Cooldowns are kept per sender, by the unique id the plugin's Keystone
  * messenger sees, in memory only: they do not survive a restart, and {@link #clear(UUID)} ends a sender's cooldowns
  * early. The console and senders without an id, such as command blocks, never wait. A command is put on cooldown as
  * soon as it passes parsing and permission checks, whatever its handler does afterwards.
  * <pre>{@code
- * CommandCooldowns<CommandSender> cooldowns = CommandCooldowns.register(commandManager, messenger);
+ * CommandCooldowns<CommandSender> cooldowns = CommandCooldowns.register(commandManager, messenger, messenger::send);
  *
  * // when the plugin stops
  * cooldowns.close();
@@ -49,18 +51,23 @@ public final class CommandCooldowns<S> implements AutoCloseable {
 	 * Enforces cooldowns.
 	 *
 	 * @param commandManager the command manager whose commands are enforced
-	 * @param messenger      the plugin's messenger over the same senders, which tells who a sender is and tells them
-	 *                       to wait
+	 * @param messenger      the plugin's messenger over the same senders, which tells who a sender is
+	 * @param replies        sends a sender one of Commandant's texts in their language, such as {@code messenger::send}
 	 * @param <S>            the sender type
 	 * @return the registration, to be closed when the command manager is no longer used
 	 */
-	public static <S> @NotNull CommandCooldowns<S> register(@NotNull CommandManager<S> commandManager, @NotNull Messenger<S, ?> messenger) {
-		return register(commandManager, messenger, Clock.systemUTC());
+	public static <S> @NotNull CommandCooldowns<S> register(
+			@NotNull CommandManager<S> commandManager,
+			@NotNull Messenger<S, ?> messenger,
+			@NotNull BiConsumer<S, Message> replies
+	) {
+		return register(commandManager, messenger, replies, Clock.systemUTC());
 	}
 
 	static <S> @NotNull CommandCooldowns<S> register(
 			@NotNull CommandManager<S> commandManager,
 			@NotNull Messenger<S, ?> messenger,
+			@NotNull BiConsumer<S, Message> replies,
 			@NotNull Clock clock
 	) {
 		ScheduledExecutorService cleanup = Executors.newSingleThreadScheduledExecutor(task -> {
@@ -74,7 +81,7 @@ public final class CommandCooldowns<S> implements AutoCloseable {
 		CooldownConfiguration<S> configuration = CooldownConfiguration.<S>builder()
 				.repository(repository)
 				.addActiveCooldownListener((sender, command, cooldown, remaining) ->
-						messenger.send(sender, Commandant.messages().exception().cooldown(seconds(remaining))))
+						replies.accept(sender, Commandant.messages().exception().cooldown(seconds(remaining))))
 				.addCreationListener(new ScheduledCleanupCreationListener<>(cleanup, repository))
 				.bypassCooldown(context -> unlimited(messenger.recipient(context.sender())))
 				.clock(clock)

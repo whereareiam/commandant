@@ -49,7 +49,7 @@ class ExceptionHandlerRegistrarTest {
 
 		run("audit");
 
-		assertEquals(List.of("You don't have \"identica.admin | (identica.audit & identica.staff)\" permission to use this command."),
+		assertEquals(List.of("You don't have the permission identica.admin | (identica.audit & identica.staff) to use this command."),
 				alice.lines());
 	}
 
@@ -63,7 +63,7 @@ class ExceptionHandlerRegistrarTest {
 		run("admin");
 
 		// Cloud hands over the command's permission inside the sender's requirement, written in parentheses.
-		assertEquals(List.of("You don't have \"(identica.admin)\" permission to use this command."), alice.lines());
+		assertEquals(List.of("You don't have the permission (identica.admin) to use this command."), alice.lines());
 	}
 
 	@Test

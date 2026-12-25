@@ -5,6 +5,8 @@ import me.whereareiam.commandant.builder.PaginationBuilder;
 import me.whereareiam.commandant.common.DefaultHelpBuilder;
 import me.whereareiam.commandant.key.CommandantKeys;
 import me.whereareiam.commandant.message.CommandantMessages;
+import me.whereareiam.semantica.Message;
+import me.whereareiam.semantica.Value;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -48,7 +50,7 @@ public final class Help {
 	public static final class Builder<S> {
 		private static final int DEFAULT_ITEMS_PER_PAGE = 7;
 
-		private String host;
+		private Value host;
 		private Map<String, String> argumentNames = Map.of();
 		private PaginationBuilder pagination;
 		private IntFunction<String> pageCommand;
@@ -60,14 +62,27 @@ public final class Help {
 		}
 
 		/**
-		 * Sets the name of the plugin whose help it is, the heading's {@code host} argument. Required.
+		 * Sets what the help is of, the heading's {@code host} argument, said in each reader's language. Required, this
+		 * or a name.
+		 *
+		 * @param host the message, such as "Guild"
+		 * @return this builder
+		 */
+		@NotNull
+		public Builder<S> host(@NotNull Message host) {
+			this.host = Value.nested(host);
+			return this;
+		}
+
+		/**
+		 * Sets the name of what the help is of, the heading's {@code host} argument, the same in every language.
 		 *
 		 * @param host the name, such as {@code Arbor}
 		 * @return this builder
 		 */
 		@NotNull
 		public Builder<S> host(@NotNull String host) {
-			this.host = host;
+			this.host = Value.text(host);
 			return this;
 		}
 

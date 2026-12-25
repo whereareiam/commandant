@@ -5,6 +5,8 @@ import me.whereareiam.commandant.key.CommandantKeys;
 import me.whereareiam.commandant.adapter.DefinitionAdapter;
 import me.whereareiam.commandant.fixture.TestMessenger;
 import me.whereareiam.commandant.fixture.TestSender;
+import me.whereareiam.keystone.Messenger;
+import net.kyori.adventure.text.Component;
 import org.incendo.cloud.Command;
 import org.incendo.cloud.CommandManager;
 import org.incendo.cloud.execution.ExecutionCoordinator;
@@ -47,7 +49,8 @@ class CommandCooldownsTest {
 			}
 		};
 		clock = new MutableClock();
-		cooldowns = CommandCooldowns.register(commandManager, TestMessenger.create(), clock);
+		Messenger<TestSender, Component> messenger = TestMessenger.create();
+		cooldowns = CommandCooldowns.register(commandManager, messenger, messenger::send, clock);
 		executions = new HashMap<>();
 	}
 

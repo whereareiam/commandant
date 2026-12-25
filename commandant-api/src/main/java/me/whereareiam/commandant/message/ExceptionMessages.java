@@ -15,7 +15,7 @@ public interface ExceptionMessages {
 	 * @param permission the permission, as the exception formatting writes it
 	 * @return the message
 	 */
-	@Default("<white>You don't have \"<gray>{permission}</gray>\" permission to use this command.")
+	@Default("<text>You <bad>don't have</bad> the permission <name>{permission}</name> to use this command.</text>")
 	Message noPermission(String permission);
 
 	/**
@@ -24,7 +24,7 @@ public interface ExceptionMessages {
 	 * @param error what went wrong
 	 * @return the message
 	 */
-	@Default("<white>An error occurred while executing the command:</white> <gray>{error}")
+	@Default("<text>An <bad>error occurred</bad> while executing the command: <soft>{error}</soft></text>")
 	Message executionError(String error);
 
 	/**
@@ -33,7 +33,7 @@ public interface ExceptionMessages {
 	 * @param syntax the command as it should be written, as Cloud writes it, such as {@code warp <name> [page]}
 	 * @return the message
 	 */
-	@Default("<white>Invalid syntax, please use:</white> <gray>/{syntax}")
+	@Default("<text><bad>Invalid syntax</bad>, please use: <command>/{syntax}</command></text>")
 	Message invalidSyntax(String syntax);
 
 	/**
@@ -42,7 +42,7 @@ public interface ExceptionMessages {
 	 * @param input what the sender wrote
 	 * @return the message
 	 */
-	@Default("<white>You tried to use <gray>{input}</gray> as a boolean, but it's not a valid value, please use <green>true</green> or <red>false</red>.")
+	@Default("<text>You tried to use <name>{input}</name> as a boolean, but it's <bad>not a valid value</bad>, please use <command>true</command> or <command>false</command>.</text>")
 	Message invalidBoolean(String input);
 
 	/**
@@ -51,7 +51,7 @@ public interface ExceptionMessages {
 	 * @param input what the sender wrote
 	 * @return the message
 	 */
-	@Default("<white>You tried to use <gray>{input}</gray> as a number, but it's not a valid value, please use a valid number.")
+	@Default("<text>You tried to use <name>{input}</name> as a number, but it's <bad>not a valid value</bad>, please use a valid number.</text>")
 	Message invalidNumber(String input);
 
 	/**
@@ -60,7 +60,7 @@ public interface ExceptionMessages {
 	 * @param input what the sender wrote
 	 * @return the message
 	 */
-	@Default("<white>You tried to use <gray>{input}</gray> as a string, but it's not a valid value, please use a valid string.")
+	@Default("<text>You tried to use <name>{input}</name> as a string, but it's <bad>not a valid value</bad>, please use a valid string.</text>")
 	Message invalidString(String input);
 
 	/**
@@ -69,7 +69,7 @@ public interface ExceptionMessages {
 	 * @param error what the argument's parser says
 	 * @return the message
 	 */
-	@Default("<white>An argument is not valid:</white> <gray>{error}")
+	@Default("<text>An argument is <bad>not valid</bad>: <soft>{error}</soft></text>")
 	Message invalidArgument(String error);
 
 	/**
@@ -77,7 +77,7 @@ public interface ExceptionMessages {
 	 *
 	 * @return the message
 	 */
-	@Default("<white>You cannot use this command.")
+	@Default("<text>You <bad>cannot use</bad> this command.</text>")
 	Message invalidSender();
 
 	/**
@@ -86,6 +86,6 @@ public interface ExceptionMessages {
 	 * @param seconds the seconds left, rounded up
 	 * @return the message
 	 */
-	@Default("<white>You must wait <gray>{seconds, plural, one {# second} other {# seconds}}</gray> before using this command again.")
+	@Default("<text>You <bad>must wait</bad> <number>{seconds, plural, one {# second} other {# seconds}}</number> before using this command again.</text>")
 	Message cooldown(long seconds);
 }

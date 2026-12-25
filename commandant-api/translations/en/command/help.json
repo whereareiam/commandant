@@ -1,12 +1,12 @@
 {
-  "title": "\n <gold><bold>{host}</bold> <white>Command help\n",
-  "command": "  <yellow>/{command}{arguments}</yellow> <dark_gray>- <white>{description}",
-  "argument": "<gray>[{name}]</gray>",
-  "optional-argument": "<gray>({name})</gray>",
-  "empty": "  <red>No commands found",
+  "title": "\n <heading>{host}</heading> <text>Command help</text>\n",
+  "command": "  <command>/{command}{arguments}</command> <bar>-</bar> <text>{description}</text>",
+  "argument": "<soft>[{name}]</soft>",
+  "optional-argument": "<soft>({name})</soft>",
+  "empty": "  <bad>No commands found</bad>",
   "pagination": {
-    "line": "\n {previous}<white>Pagination</white> <gray>[{current}/{max}]</gray>{next}\n",
-    "previous": "<red>«</red> ",
-    "next": " <green>»</green>"
+    "line": "\n {previous}<text>Pagination</text> <number>[{current}/{max}]</number>{next}\n",
+    "previous": "<command>«</command> ",
+    "next": " <command>»</command>"
   }
 }
