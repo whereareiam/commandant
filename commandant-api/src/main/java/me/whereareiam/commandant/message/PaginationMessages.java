@@ -18,7 +18,7 @@ public interface PaginationMessages {
 	 * @param next     the arrow to the next page, {@link #next}, or empty where there is none
 	 * @return the message
 	 */
-	@Default("\n {previous}<white>Pagination</white> <gray>[{current}/{max}]</gray>{next}\n")
+	@Default("\n {previous}<text>Pagination</text> <number>[{current}/{max}]</number>{next}\n")
 	Message line(int current, int max, Value previous, Value next);
 
 	/**
@@ -28,7 +28,7 @@ public interface PaginationMessages {
 	 * @param page the page it opens
 	 * @return the message
 	 */
-	@Default("<red>«</red> ")
+	@Default("<command>«</command> ")
 	Message previous(int page);
 
 	/**
@@ -38,6 +38,6 @@ public interface PaginationMessages {
 	 * @param page the page it opens
 	 * @return the message
 	 */
-	@Default(" <green>»</green>")
+	@Default(" <command>»</command>")
 	Message next(int page);
 }

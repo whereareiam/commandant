@@ -14,11 +14,11 @@ public interface HelpMessages {
 	/**
 	 * The heading above the commands, with a blank line above and below it.
 	 *
-	 * @param host the name of the plugin whose help it is
+	 * @param host what the help is of: a translated message or a name
 	 * @return the message
 	 */
-	@Default("\n <gold><bold>{host}</bold> <white>Command help\n")
-	Message title(String host);
+	@Default("\n <heading>{host}</heading> <text>Command help</text>\n")
+	Message title(Value host);
 
 	/**
 	 * One command's line.
@@ -29,7 +29,7 @@ public interface HelpMessages {
 	 * @param description the command's description: a translated message or the text the command was given
 	 * @return the message
 	 */
-	@Default("  <yellow>/{command}{arguments}</yellow> <dark_gray>- <white>{description}")
+	@Default("  <command>/{command}{arguments}</command> <bar>-</bar> <text>{description}</text>")
 	Message command(String command, Value arguments, Value description);
 
 	/**
@@ -38,7 +38,7 @@ public interface HelpMessages {
 	 * @param name the argument's name
 	 * @return the message
 	 */
-	@Default("<gray>[{name}]</gray>")
+	@Default("<soft>[{name}]</soft>")
 	Message argument(String name);
 
 	/**
@@ -47,7 +47,7 @@ public interface HelpMessages {
 	 * @param name the argument's name
 	 * @return the message
 	 */
-	@Default("<gray>({name})</gray>")
+	@Default("<soft>({name})</soft>")
 	Message optionalArgument(String name);
 
 	/**
@@ -55,7 +55,7 @@ public interface HelpMessages {
 	 *
 	 * @return the message
 	 */
-	@Default("  <red>No commands found")
+	@Default("  <bad>No commands found</bad>")
 	Message empty();
 
 	/**

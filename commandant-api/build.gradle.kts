@@ -5,6 +5,11 @@ plugins {
     alias(libs.plugins.semantica)
 }
 
+semantica {
+    // Commandant's texts are shown in the colours of the plugin that sends them.
+    styled.set(true)
+}
+
 dependencies {
     api(libs.cloud.core)
     api(libs.keystone.api)

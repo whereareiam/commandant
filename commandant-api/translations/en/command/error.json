@@ -1,11 +1,11 @@
 {
-  "no-permission": "<white>You don't have \"<gray>{permission}</gray>\" permission to use this command.",
-  "execution-error": "<white>An error occurred while executing the command:</white> <gray>{error}",
-  "invalid-syntax": "<white>Invalid syntax, please use:</white> <gray>/{syntax}",
-  "invalid-boolean": "<white>You tried to use <gray>{input}</gray> as a boolean, but it's not a valid value, please use <green>true</green> or <red>false</red>.",
-  "invalid-number": "<white>You tried to use <gray>{input}</gray> as a number, but it's not a valid value, please use a valid number.",
-  "invalid-string": "<white>You tried to use <gray>{input}</gray> as a string, but it's not a valid value, please use a valid string.",
-  "invalid-argument": "<white>An argument is not valid:</white> <gray>{error}",
-  "invalid-sender": "<white>You cannot use this command.",
-  "cooldown": "<white>You must wait <gray>{seconds, plural, one {# second} other {# seconds}}</gray> before using this command again."
+  "no-permission": "<text>You <bad>don't have</bad> the permission <name>{permission}</name> to use this command.</text>",
+  "execution-error": "<text>An <bad>error occurred</bad> while executing the command: <soft>{error}</soft></text>",
+  "invalid-syntax": "<text><bad>Invalid syntax</bad>, please use: <command>/{syntax}</command></text>",
+  "invalid-boolean": "<text>You tried to use <name>{input}</name> as a boolean, but it's <bad>not a valid value</bad>, please use <command>true</command> or <command>false</command>.</text>",
+  "invalid-number": "<text>You tried to use <name>{input}</name> as a number, but it's <bad>not a valid value</bad>, please use a valid number.</text>",
+  "invalid-string": "<text>You tried to use <name>{input}</name> as a string, but it's <bad>not a valid value</bad>, please use a valid string.</text>",
+  "invalid-argument": "<text>An argument is <bad>not valid</bad>: <soft>{error}</soft></text>",
+  "invalid-sender": "<text>You <bad>cannot use</bad> this command.</text>",
+  "cooldown": "<text>You <bad>must wait</bad> <number>{seconds, plural, one {# second} other {# seconds}}</number> before using this command again.</text>"
 }

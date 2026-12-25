@@ -9,6 +9,7 @@ import me.whereareiam.commandant.model.TranslatableDescription;
 import me.whereareiam.keystone.Messenger;
 import me.whereareiam.semantica.Message;
 import me.whereareiam.semantica.Value;
+import me.whereareiam.semantica.Value;
 import me.whereareiam.semantica.testing.MemorySource;
 import net.kyori.adventure.text.Component;
 import org.incendo.cloud.Command;
@@ -31,6 +32,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class DefaultHelpBuilderTest {
 	private static final CommandantMessages MESSAGES = new CommandantMessages();
+	private static final Value HOST = Value.text("Arbor");
 
 	private final TestSender reader = TestSender.player("Alice");
 	private CommandManager<TestSender> commandManager;
@@ -92,8 +94,8 @@ class DefaultHelpBuilderTest {
 	void showsTheEmptyLineWhenAPageHasNoCommand() {
 		HelpBuilder<TestSender> help = help(Map.of(), null, 7);
 
-		assertEquals(List.of(MESSAGES.help().title("Arbor"), MESSAGES.help().empty()), help.build(List.of(), 1));
-		assertEquals(List.of(MESSAGES.help().title("Arbor"), MESSAGES.help().empty()), help.build(List.of(command("alpha", "alpha")), 2));
+		assertEquals(List.of(MESSAGES.help().title(HOST), MESSAGES.help().empty()), help.build(List.of(), 1));
+		assertEquals(List.of(MESSAGES.help().title(HOST), MESSAGES.help().empty()), help.build(List.of(command("alpha", "alpha")), 2));
 	}
 
 	@Test
@@ -126,7 +128,7 @@ class DefaultHelpBuilderTest {
 		);
 		HelpBuilder<TestSender> help = new DefaultHelpBuilder<>(
 				MESSAGES.help(),
-				"Arbor",
+				HOST,
 				Map.of(),
 				new DefaultPaginationBuilder(MESSAGES.help().pagination(), null, false, false, false),
 				3,
@@ -155,7 +157,7 @@ class DefaultHelpBuilderTest {
 	}
 
 	private HelpBuilder<TestSender> help(Map<String, String> argumentNames, DefaultPaginationBuilder pagination, int itemsPerPage) {
-		return new DefaultHelpBuilder<>(MESSAGES.help(), "Arbor", argumentNames, pagination, itemsPerPage, false, false);
+		return new DefaultHelpBuilder<>(MESSAGES.help(), HOST, argumentNames, pagination, itemsPerPage, false, false);
 	}
 
 	private Command<TestSender> command(String alias, String definitionId) {

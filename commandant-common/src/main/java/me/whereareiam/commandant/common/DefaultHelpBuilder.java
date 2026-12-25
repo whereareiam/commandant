@@ -33,7 +33,7 @@ public class DefaultHelpBuilder<S> implements HelpBuilder<S> {
 	private static final Value SPACE = Value.text(" ");
 
 	private final HelpMessages messages;
-	private final String host;
+	private final Value host;
 	private final Map<String, String> argumentNames;
 	private final PaginationBuilder pagination;
 	private final int itemsPerPage;
@@ -44,7 +44,7 @@ public class DefaultHelpBuilder<S> implements HelpBuilder<S> {
 	 * Creates a help.
 	 *
 	 * @param messages             the help's texts
-	 * @param host                 the name of the plugin whose help it is, the heading's {@code host}
+	 * @param host                 what the help is of, the heading's {@code host}
 	 * @param argumentNames        names to show instead of arguments' own names
 	 * @param pagination           builds the page line, or {@code null} for none
 	 * @param itemsPerPage         the number of commands on one page
@@ -53,7 +53,7 @@ public class DefaultHelpBuilder<S> implements HelpBuilder<S> {
 	 */
 	public DefaultHelpBuilder(
 			@NotNull HelpMessages messages,
-			@NotNull String host,
+			@NotNull Value host,
 			@NotNull Map<String, String> argumentNames,
 			@Nullable PaginationBuilder pagination,
 			int itemsPerPage,
