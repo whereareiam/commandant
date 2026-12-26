@@ -13,7 +13,9 @@ or its reply to a sender, such as `messenger::send` (the exception handlers).
   `message/CommandantMessages` hands out the Semantica `@Messages` interfaces `ExceptionMessages` (`command.error.*`)
   and `HelpMessages` (`command.help.*`, with the group `PaginationMessages`). Their keys name what they are about and
   never the library, because an administrator reads them as file names. The defaults mark words with Semantica's named
-  styles only (`semantica { styled }` fails any other tag), so they wear the colours of the plugin that sends them. The `semantica-processor` writes the
+  styles only (`semantica { styled }` fails any other tag), so they wear the colours of the plugin that sends them.
+  A `<good>`, `<warn>` or `<bad>` may mark several words, but never stands directly beside another coloured part:
+  plain words or punctuation stand between them (`<bad>must</bad> wait <number>3 seconds</number>`). The `semantica-processor` writes the
   `Generated...` classes and the English defaults (`META-INF/semantica/en/command/`) when it compiles; Semantica's Gradle plugin
   exports them into `translations/en/` and `check` fails while that file is behind. Its test fixtures
   (`fixture/TestMessenger`, `TestSender`) give every module's tests a real Keystone messenger whose Semantica

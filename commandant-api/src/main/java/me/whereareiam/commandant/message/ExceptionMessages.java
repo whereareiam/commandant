@@ -86,6 +86,6 @@ public interface ExceptionMessages {
 	 * @param seconds the seconds left, rounded up
 	 * @return the message
 	 */
-	@Default("<text>You <bad>must wait</bad> <number>{seconds, plural, one {# second} other {# seconds}}</number> before using this command again.</text>")
+	@Default("<text>You <bad>must</bad> wait <number>{seconds, plural, one {# second} other {# seconds}}</number> before using this command again.</text>")
 	Message cooldown(long seconds);
 }

@@ -7,5 +7,5 @@
   "invalid-string": "<text>You tried to use <name>{input}</name> as a string, but it's <bad>not a valid value</bad>, please use a valid string.</text>",
   "invalid-argument": "<text>An argument is <bad>not valid</bad>: <soft>{error}</soft></text>",
   "invalid-sender": "<text>You <bad>cannot use</bad> this command.</text>",
-  "cooldown": "<text>You <bad>must wait</bad> <number>{seconds, plural, one {# second} other {# seconds}}</number> before using this command again.</text>"
+  "cooldown": "<text>You <bad>must</bad> wait <number>{seconds, plural, one {# second} other {# seconds}}</number> before using this command again.</text>"
 }
