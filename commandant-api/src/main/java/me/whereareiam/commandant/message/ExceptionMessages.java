@@ -42,7 +42,7 @@ public interface ExceptionMessages {
 	 * @param input what the sender wrote
 	 * @return the message
 	 */
-	@Default("<text>You tried to use <name>{input}</name> as a boolean, but it's <bad>not a valid value</bad>, please use <command>true</command> or <command>false</command>.</text>")
+	@Default("<text>You tried to use <name>{input}</name> as a boolean, but it's <bad>not a valid</bad> value, please use <command>true</command> or <command>false</command>.</text>")
 	Message invalidBoolean(String input);
 
 	/**
@@ -51,7 +51,7 @@ public interface ExceptionMessages {
 	 * @param input what the sender wrote
 	 * @return the message
 	 */
-	@Default("<text>You tried to use <name>{input}</name> as a number, but it's <bad>not a valid value</bad>, please use a valid number.</text>")
+	@Default("<text>You tried to use <name>{input}</name> as a number, but it's <bad>not a valid</bad> value, please use a valid number.</text>")
 	Message invalidNumber(String input);
 
 	/**
@@ -60,7 +60,7 @@ public interface ExceptionMessages {
 	 * @param input what the sender wrote
 	 * @return the message
 	 */
-	@Default("<text>You tried to use <name>{input}</name> as a string, but it's <bad>not a valid value</bad>, please use a valid string.</text>")
+	@Default("<text>You tried to use <name>{input}</name> as a string, but it's <bad>not a valid</bad> value, please use a valid string.</text>")
 	Message invalidString(String input);
 
 	/**
