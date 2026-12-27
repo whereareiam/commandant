@@ -1,11 +1,11 @@
 {
-  "title": "\n <heading>{host}</heading> <text>Command help</text>\n",
+  "title": "\n <heading>{host}</heading> <bar>[Commands]</bar>\n",
   "command": "  <command>/{command}{arguments}</command> <bar>-</bar> <text>{description}</text>",
   "argument": "<soft>[{name}]</soft>",
   "optional-argument": "<soft>({name})</soft>",
-  "empty": "  <bad>No commands found</bad>",
+  "empty": "  There were <bad>no commands found</bad>",
   "pagination": {
-    "line": "\n {previous}<text>Pagination</text> <number>[{current}/{max}]</number>{next}\n",
+    "line": "\n {previous}<text>Page</text> <number>[{current}/{max}]</number>{next}\n",
     "previous": "<command>«</command> ",
     "next": " <command>»</command>"
   }

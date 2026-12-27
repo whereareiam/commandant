@@ -90,7 +90,7 @@ class ExceptionHandlerRegistrarTest {
 		run("toggle maybe");
 
 		assertEquals(List.of(
-				"Invalid syntax, please use: /warp <name> [page]",
+				"That is invalid syntax, please use: /warp <name> [page]",
 				"You tried to use ten as a number, but it's not a valid value, please use a valid number.",
 				"You tried to use maybe as a boolean, but it's not a valid value, please use true or false."
 		), alice.lines());

@@ -17,7 +17,7 @@ public interface HelpMessages {
 	 * @param host what the help is of: a translated message or a name
 	 * @return the message
 	 */
-	@Default("\n <heading>{host}</heading> <text>Command help</text>\n")
+	@Default("\n <heading>{host}</heading> <bar>[Commands]</bar>\n")
 	Message title(Value host);
 
 	/**
@@ -55,7 +55,7 @@ public interface HelpMessages {
 	 *
 	 * @return the message
 	 */
-	@Default("  <bad>No commands found</bad>")
+	@Default("  There were <bad>no commands found</bad>")
 	Message empty();
 
 	/**
