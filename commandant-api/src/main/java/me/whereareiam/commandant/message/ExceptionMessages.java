@@ -33,7 +33,7 @@ public interface ExceptionMessages {
 	 * @param syntax the command as it should be written, as Cloud writes it, such as {@code warp <name> [page]}
 	 * @return the message
 	 */
-	@Default("<text><bad>Invalid syntax</bad>, please use: <command>/{syntax}</command></text>")
+	@Default("<text>That is <bad>invalid syntax</bad>, please use: <command>/{syntax}</command></text>")
 	Message invalidSyntax(String syntax);
 
 	/**

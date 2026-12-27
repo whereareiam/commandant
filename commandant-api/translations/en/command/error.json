@@ -1,7 +1,7 @@
 {
   "no-permission": "<text>You <bad>don't have</bad> the permission <name>{permission}</name> to use this command.</text>",
   "execution-error": "<text>An <bad>error occurred</bad> while executing the command: <soft>{error}</soft></text>",
-  "invalid-syntax": "<text><bad>Invalid syntax</bad>, please use: <command>/{syntax}</command></text>",
+  "invalid-syntax": "<text>That is <bad>invalid syntax</bad>, please use: <command>/{syntax}</command></text>",
   "invalid-boolean": "<text>You tried to use <name>{input}</name> as a boolean, but it's <bad>not a valid</bad> value, please use <command>true</command> or <command>false</command>.</text>",
   "invalid-number": "<text>You tried to use <name>{input}</name> as a number, but it's <bad>not a valid</bad> value, please use a valid number.</text>",
   "invalid-string": "<text>You tried to use <name>{input}</name> as a string, but it's <bad>not a valid</bad> value, please use a valid string.</text>",

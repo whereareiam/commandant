@@ -18,7 +18,7 @@ public interface PaginationMessages {
 	 * @param next     the arrow to the next page, {@link #next}, or empty where there is none
 	 * @return the message
 	 */
-	@Default("\n {previous}<text>Pagination</text> <number>[{current}/{max}]</number>{next}\n")
+	@Default("\n {previous}<text>Page</text> <number>[{current}/{max}]</number>{next}\n")
 	Message line(int current, int max, Value previous, Value next);
 
 	/**

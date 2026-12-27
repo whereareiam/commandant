@@ -70,7 +70,7 @@ class DefaultHelpBuilderTest {
 		show(messenger, help(Map.of("id", "module"), null, 7).build(List.of(status, module), 1));
 
 		assertEquals(List.of(
-				"\n Arbor Command help\n",
+				"\n Arbor [Commands]\n",
 				"  /arbor status - Shows the status",
 				"  /arbor module [module] (page) - Shows a module"
 		), reader.lines());
@@ -104,7 +104,7 @@ class DefaultHelpBuilderTest {
 
 		show(TestMessenger.create(), help(Map.of(), pagination, 1).build(List.of(command("alpha", "alpha"), command("bravo", "bravo")), 2));
 
-		assertEquals(List.of("\n Arbor Command help\n", "  /bravo - bravo", "\n « Pagination [2/2]\n"), reader.lines());
+		assertEquals(List.of("\n Arbor [Commands]\n", "  /bravo - bravo", "\n « Page [2/2]\n"), reader.lines());
 		assertEquals(List.of("/arbor help 1"), reader.clickable());
 	}
 
