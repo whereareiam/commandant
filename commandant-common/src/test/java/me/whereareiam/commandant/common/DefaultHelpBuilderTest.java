@@ -77,6 +77,20 @@ class DefaultHelpBuilderTest {
 	}
 
 	@Test
+	void showsAnArgumentsNameInTheReadersLanguageWhereItRefersToAText() {
+		Command<TestSender> warp = commandManager.commandBuilder("warp")
+				.required("name", stringParser())
+				.handler(context -> {})
+				.build();
+		Messenger<TestSender, Component> messenger = TestMessenger.create(new MemorySource("plugin")
+				.put(Locale.ENGLISH, "warps.name", "warp's name"));
+
+		show(messenger, help(Map.of("name", "{@warps.name}"), null, 7).build(List.of(warp), 1));
+
+		assertEquals("  /warp [warp's name] - ", reader.lines().get(1));
+	}
+
+	@Test
 	void takesThePluginsOwnWordingOfAnArgument() {
 		Command<TestSender> warp = commandManager.commandBuilder("warp")
 				.required("name", stringParser())

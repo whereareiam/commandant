@@ -190,6 +190,26 @@ class CommandantTest {
 		return built;
 	}
 
+	@Test
+	void aDescriptionThatRefersToATextIsTranslated() {
+		TestDefinition definition = TestDefinition.builder()
+				.enabled(true)
+				.aliases(List.of("test"))
+				.description("{@test.written}")
+				.build();
+		Command<TestSender> command = commandManager.commandBuilder("original")
+				.meta(CommandantKeys.DEFINITION_ID, "test-def")
+				.handler(ctx -> {})
+				.build();
+
+		Command<TestSender> built = Commandant.process(command, commandManager)
+				.withDefinition(definition, new TestAdapter())
+				.build()
+				.getFirst();
+
+		assertEquals(TranslatableDescription.of(Message.of("test.written")), built.commandDescription().description());
+	}
+
 	/** Returns the descriptions a translated command gets under a definition with a single-word and a multi-word alias. */
 	private List<String> descriptions(String defined) {
 		TestDefinition definition = TestDefinition.builder()

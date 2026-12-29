@@ -45,7 +45,8 @@ public class DefaultHelpBuilder<S> implements HelpBuilder<S> {
 	 *
 	 * @param messages             the help's texts
 	 * @param host                 what the help is of, the heading's {@code host}
-	 * @param argumentNames        names to show instead of arguments' own names
+	 * @param argumentNames        names to show instead of arguments' own names, each plain words or a reference to a declared
+	 *                             text, <code>{&#64;shop.commands.item}</code>
 	 * @param pagination           builds the page line, or {@code null} for none
 	 * @param itemsPerPage         the number of commands on one page
 	 * @param sortAlphabetically   whether commands are listed by their arguments in alphabetical order
@@ -141,7 +142,8 @@ public class DefaultHelpBuilder<S> implements HelpBuilder<S> {
 
 	@NotNull
 	private Value argument(@NotNull CommandComponent<?> component) {
-		String name = argumentNames.getOrDefault(component.name(), component.name());
+		String written = argumentNames.get(component.name());
+		Value name = written == null ? Value.text(component.name()) : WrittenText.value(written);
 
 		return switch (component.type()) {
 			case REQUIRED_VARIABLE -> Value.nested(messages.argument(name));

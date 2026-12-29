@@ -87,7 +87,8 @@ public final class Help {
 		}
 
 		/**
-		 * Sets names to show instead of arguments' own names.
+		 * Sets names to show instead of arguments' own names, each plain words or a reference to a declared text alone,
+		 * <code>{&#64;shop.commands.item}</code>, which is shown in each reader's language.
 		 *
 		 * @param argumentNames the shown name by argument name
 		 * @return this builder
