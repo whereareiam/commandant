@@ -20,7 +20,8 @@ or its reply to a sender, such as `messenger::send` (the exception handlers).
   exports them into `translations/en/` and `check` fails while that file is behind. Its test fixtures
   (`fixture/TestMessenger`, `TestSender`) give every module's tests a real Keystone messenger whose Semantica
   reads Commandant's defaults. Public API: every change is compatibility-sensitive and needs complete Javadocs.
-- `commandant-common`: definition parsing and the default help and pagination builders.
+- `commandant-common`: definition parsing, with descriptions and argument names that refer to a declared text (`WrittenText`), and
+  the default help and pagination builders.
 - `commandant`: the entry point plugins depend on (`Commandant`, `AnnotatedCommands`, `Help`, `Pagination`), the exception
   handlers (`ExceptionHandlerRegistrar`), the cooldowns (`CommandCooldowns`) and the built-in permission
   formatters (`exception/CloudPermissionFormatters`).

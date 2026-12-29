@@ -35,20 +35,20 @@ public interface HelpMessages {
 	/**
 	 * A required argument inside a command's arguments.
 	 *
-	 * @param name the argument's name
+	 * @param name the argument's name: a translated message or its plain name
 	 * @return the message
 	 */
 	@Default("<soft>[{name}]</soft>")
-	Message argument(String name);
+	Message argument(Value name);
 
 	/**
 	 * An optional argument inside a command's arguments.
 	 *
-	 * @param name the argument's name
+	 * @param name the argument's name: a translated message or its plain name
 	 * @return the message
 	 */
 	@Default("<soft>({name})</soft>")
-	Message optionalArgument(String name);
+	Message optionalArgument(Value name);
 
 	/**
 	 * The line shown instead of commands when a page has none.

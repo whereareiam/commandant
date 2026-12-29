@@ -1,5 +1,6 @@
 package me.whereareiam.commandant.adapter;
 
+import me.whereareiam.semantica.Message;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -29,7 +30,8 @@ public interface DefinitionAdapter<T> {
 	@Nullable String getPermission(@NotNull T definition);
 
 	/**
-	 * Returns what the command does, as the help says it.
+	 * Returns what the command does, as the help says it: plain words, or a reference to a declared text alone,
+	 * <code>{&#64;shop.commands.buy}</code>, which the help shows in each reader's language.
 	 *
 	 * @param definition the definition
 	 * @return the description; {@code null} or a blank one keeps the command's own, such as a
@@ -48,7 +50,25 @@ public interface DefinitionAdapter<T> {
 	 */
 	@Nullable Cooldown getCooldown(@NotNull T definition);
 
+	/**
+	 * Returns what the command's arguments are described with.
+	 *
+	 * @param definition the definition
+	 * @return the description by the argument's name, written as {@link #getDescription} is; an argument that is missing
+	 *         keeps its own
+	 */
 	@Nullable Map<String, String> getArguments(@NotNull T definition);
+
+	/**
+	 * Words a declared text a definition refers to in one language, for what shows descriptions without a reader, such as
+	 * Bukkit's own help. Commandant's help words it in each reader's language.
+	 *
+	 * @param text the text
+	 * @return its words, by default its key
+	 */
+	default @NotNull String getPlainText(@NotNull Message text) {
+		return text.getKey();
+	}
 
 	/**
 	 * Cooldown of a definition's command.

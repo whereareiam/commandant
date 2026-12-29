@@ -1,6 +1,7 @@
 package me.whereareiam.commandant.common.parsing;
 
 import io.leangen.geantyref.TypeToken;
+import me.whereareiam.commandant.common.WrittenText;
 import me.whereareiam.commandant.key.CommandantKeys;
 import me.whereareiam.commandant.adapter.DefinitionAdapter;
 import org.incendo.cloud.Command;
@@ -240,7 +241,7 @@ public final class DefinitionParser<S, D> {
 		Description description = component.description();
 		String customDesc = argumentDescriptions.get(component.name());
 		if (customDesc != null && !customDesc.isBlank()) {
-			description = Description.of(customDesc);
+			description = WrittenText.description(customDesc, adapter::getPlainText);
 		}
 
 		CommandComponent.Builder builder = CommandComponent.builder()
@@ -267,7 +268,7 @@ public final class DefinitionParser<S, D> {
 
 		String description = adapter.getDescription(definition);
 		if (description != null && !description.isBlank())
-			builder = builder.commandDescription(Description.of(description));
+			builder = builder.commandDescription(WrittenText.description(description, adapter::getPlainText));
 
 		String permission = adapter.getPermission(definition);
 		if (permission != null && !permission.isBlank()) {
